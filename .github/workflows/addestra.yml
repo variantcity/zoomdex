@@ -22,4 +22,4 @@ jobs:
           git config user.name "zoomdex-bot"
           git config user.email "zoomdex-bot@users.noreply.github.com"
           git add public/modello/testa.json addestramento/crediti-foto.csv 2>/dev/null || git add public/modello/testa.json
-          git diff --cached --quiet || { git commit -m "Riconoscimento addestrato con foto iNaturalist"; git push; }
+          git diff --cached --quiet || { git commit -m "Riconoscimento addestrato con foto iNaturalist"; git pull --rebase; git push; }
