@@ -1,0 +1,25 @@
+name: Addestra il riconoscimento
+on:
+  workflow_dispatch:
+    inputs:
+      foto:
+        description: Foto per specie
+        default: "150"
+permissions:
+  contents: write
+jobs:
+  addestra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r addestramento/requirements.txt
+      - run: python addestramento/addestra.py "$FOTO"
+        env: { FOTO: "${{ inputs.foto }}" }
+      - run: |
+          git config user.name "zoomdex-bot"
+          git config user.email "zoomdex-bot@users.noreply.github.com"
+          git add public/modello/testa.json addestramento/crediti-foto.csv 2>/dev/null || git add public/modello/testa.json
+          git diff --cached --quiet || { git commit -m "Riconoscimento addestrato con foto iNaturalist"; git push; }

@@ -1,0 +1,9 @@
+{
+  "name": "zoomdex",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Sfida fotografica al bioparco: inquadra, scatta, l'app riconosce l'animale e assegna i punti",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}

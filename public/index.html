@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>ZoomDex</title>
+<meta name="claude:search" content="ZoomDex, a two-player photo safari game for the ZOOM Torino wildlife park, in Italian. You shoot an animal, a judge recognises the species and scores pose, size and framing. Styled as a yellow handheld field device with inset screens: a horned ox scoreboard in red and blue, a numbered animal list with a viewer, named individuals and a park map. Also: animal dex, photo contest.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--case:light-dark(#ffcc18,#eab308);--edge:light-dark(#d9a300,#b88700);--k:#23241f;--scr:light-dark(#f6f8f1,#20231d);--ink:light-dark(#23241f,#f0f3e8);--soft:light-dark(#575a4e,#b9bdae);--line:light-dark(#d5d9c9,#43473c);--a:light-dark(#cf2f22,#ff8a7d);--b:light-dark(#1d62c4,#8fbcff);--fa:#ff9d92;--fb:#9cc3f5;--h:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--case);color:var(--k);font:16px/1.45 "Sofia Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:100px}
+h1,h2,h3{font:800 28px/1 var(--h);margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+/* Tasti: gomma scura o crema, si abbassano quando li premi */
+button,.btn{cursor:pointer;min-height:46px;border:0;border-radius:7px;padding:8px 16px;background:#fffbe9;color:var(--k);font-weight:800;box-shadow:0 4px 0 var(--sh,#b5ae93);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+button:active,.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sh,#b5ae93)}button:disabled{opacity:.55}
+.go{background:var(--k);color:#fff;--sh:#000}
+input:not([type=file],[type=checkbox],[type=range]),textarea,select{width:100%;min-height:46px;border:2px solid var(--soft);border-radius:4px;padding:8px 10px;background:var(--scr);color:var(--ink);font-size:16px}
+:focus-visible,label:focus-within.btn{outline:3px solid #1d62c4;outline-offset:2px}
+[hidden]{display:none!important}.vh{position:absolute;opacity:0;width:1px;height:1px}
+main,.in{max-width:1080px;margin:auto;padding-inline:14px}p{margin:.5em 0}.soft{color:var(--soft);font-size:14px}
+/* Schermo incassato nella scocca */
+.scr{background:var(--scr);color:var(--ink);border:4px solid var(--k);border-radius:12px 12px 12px 34px;box-shadow:0 3px 0 #fff6;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:12px 0 10px}header .in{display:flex;justify-content:space-between;align-items:center;gap:12px}header h1{font-size:40px}
+.grip{display:flex;gap:6px}.grip i{width:6px;height:26px;border-radius:3px;background:var(--edge)}
+#eye{background:var(--k);color:#fff;border-radius:4px;padding:8px 12px;margin:0 0 10px;font-weight:600}
+</style>
+<header><div class="in"><h1>ZoomDex</h1><span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div></header>
+
+<main><p id="eye" role="status" hidden></p>
+<style>
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:14px 16px 0}.pl strong{display:block;font-size:17px;overflow-wrap:anywhere}.pl b{display:block;font:800 clamp(38px,11.5vw,76px)/.9 var(--h)}.pl small{font-size:14px;color:var(--soft)}.pl b{color:var(--a)}.pl.b{text-align:right}.pl.b b{color:var(--b)}
+#ox{grid-column:1/-1;display:block;width:100%;max-width:400px;margin:0 auto}#ox rect{transition:y .9s,height .9s}
+.turn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}.turn [aria-pressed=true]{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}.turn .a[aria-pressed=true]{background:var(--fa);--sh:#b0473b}.turn .b[aria-pressed=true]{background:var(--fb);--sh:#4d79b3}
+.row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;margin:16px 0 20px}.row>*{padding-inline:8px}
+.body{padding:16px}.body h2+*{margin-top:8px}#wait:not(:empty){margin-bottom:20px}
+.rules{display:grid;gap:8px}.rules div{display:grid;grid-template-columns:6.4em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:600}.bar{height:12px;background:var(--line)}.bar i{display:block;height:100%;background:var(--ink)}.rules span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.duel{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:12px;align-items:center;width:100%;padding:8px 0;border-radius:0;background:none;box-shadow:none!important;transform:none!important;color:inherit;font-weight:400;border-bottom:2px solid var(--line)}.duel:last-child{border:0}.duel img,.duel .no{width:56px;height:56px;object-fit:cover;background:var(--line);display:block}.duel .m b{font:800 22px/1 var(--h);display:block}.duel .m>span{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}.duel .w{font-weight:800}.duel .w:first-child{color:var(--a)}.duel .w:last-child{color:var(--b)}
+</style>
+<section id="v-sfida"><div class="scr vs"><div class="pl"><strong id="na"></strong><b id="pa">0</b><small id="ca"></small></div><div class="pl b"><strong id="nb"></strong><b id="pb">0</b><small id="cb"></small></div>
+<svg id="ox" viewBox="0 0 360 222" role="img" aria-label="Bue watussi: ogni corno si riempie con i punti di un giocatore">
+<defs><path id="h" d="M150 156C70 172 6 104 58 8C62 82 104 112 164 114Z"/><clipPath id="hc"><use href="#h"/><use href="#h" transform="matrix(-1 0 0 1 360 0)"/></clipPath></defs>
+<g fill="#fff" stroke="#23241f" stroke-width="5" stroke-linejoin="round"><use href="#h"/><use href="#h" transform="matrix(-1 0 0 1 360 0)"/></g>
+<g clip-path="url(#hc)"><rect id="fa" x="0" y="170" width="180" height="0" fill="#cf2f22"/><rect id="fb" x="180" y="170" width="180" height="0" fill="#1d62c4"/></g>
+<path d="M128 158C96 146 74 156 62 176c24 16 50 14 70 2zM232 158c32-12 54-2 66 18-24 16-50 14-70 2z" fill="#6f2a1c"/>
+<path d="M126 134c16-22 92-22 108 0 8 30-4 62-10 116h-88c-6-54-18-86-10-116z" fill="#a4452b"/>
+<path d="M180 118c26 0 46 6 54 16 8 30-4 62-10 116h-44z" fill="#8a3522"/>
+<path d="M150 122c12-14 48-14 60 0-6 22-18 32-30 38-12-6-24-16-30-38z" fill="#5a1f17"/>
+<path d="M138 206c10-14 74-14 84 0l2 24h-88z" fill="#f2c3ad"/><ellipse cx="162" cy="214" rx="6" ry="4" fill="#5a1f17"/><ellipse cx="198" cy="214" rx="6" ry="4" fill="#5a1f17"/>
+<circle cx="146" cy="178" r="9" fill="#2b1024"/><circle cx="214" cy="178" r="9" fill="#2b1024"/><circle cx="149" cy="175" r="3" fill="#fff"/><circle cx="217" cy="175" r="3" fill="#fff"/></svg></div><div class="turn" id="turn"></div><div class="row" id="acts"></div><div id="wait"></div><div class="scr body" id="duels"></div></section>
+<style>
+.dexg{display:grid;gap:14px}@media(min-width:760px){.dexg{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.vis{position:sticky;top:0;z-index:3;background:var(--case);padding-block:2px 12px}
+#mon{display:grid;grid-template-columns:42% minmax(0,1fr);min-height:172px}@media(min-width:760px){#mon{grid-template-columns:1fr}}
+.mp{background:var(--z);color:var(--k);display:grid;place-items:center;position:relative;min-height:172px;overflow:hidden}@media(min-width:760px){.mp{aspect-ratio:4/3}}.mp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mp svg{width:56%;max-width:170px;aspect-ratio:1}
+.mt{padding:12px 14px}.mt h2{font-size:30px;overflow-wrap:break-word}.no{font-variant-numeric:tabular-nums;font-weight:600;color:var(--soft)}.mt p{margin:4px 0 8px;font-size:15px;line-height:1.3}.mt dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;margin:0;font-variant-numeric:tabular-nums}.mt dt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}.mt dd{margin:0}.ka{color:var(--a)}.kb{color:var(--b)}
+#mk2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#mk2 .go{order:2}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;margin:0 0 8px}.sum b{font:800 30px/1 var(--h)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 10px;margin-inline:-14px;scrollbar-width:none}.chips button{flex:none;min-height:44px;padding-inline:12px}.chips [aria-pressed=true]{background:var(--k);color:#fff;--sh:#000}
+.zone{display:flex;justify-content:space-between;background:var(--z);color:var(--k);padding:9px 12px 7px;font-size:24px}
+.en{display:grid;grid-template-columns:2.2em 46px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border-radius:0;background:none;color:inherit;box-shadow:none!important;transform:none!important;padding:6px 12px;border-bottom:1px solid var(--line);font-weight:400}.en[aria-pressed=true]{background:var(--k);color:#fff}.en[aria-pressed=true] :is(.no,small){color:#d8dccb}:root[data-theme=dark] .en[aria-pressed=true]{background:#4a4f41}
+.th{width:46px;height:46px;display:grid;place-items:center}.th img{width:100%;height:100%;object-fit:cover}.th svg{width:30px;height:30px}.nm b{display:block;font-weight:800;line-height:1.2}.nm small{font-size:14px;color:var(--soft)}.sc{font-weight:800;font-variant-numeric:tabular-nums}.off{opacity:.5}
+</style>
+<section id="v-dex" hidden><div class="dexg"><div class="vis"><div class="scr" id="mon"></div><div id="mk2"></div></div><div><p class="sum"><span id="lvl"></span><b id="cnt"></b></p><input id="q" type="search" placeholder="Cerca un animale o un nome" aria-label="Cerca"><div class="chips" id="chips"></div><div class="scr" id="dex"></div></div></div></section>
+
+<style>
+.mapbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:4px 14px}.mapbar div{display:flex;gap:8px}
+.mapbox{overflow:auto;height:min(68vh,760px);border:4px solid var(--k);border-radius:12px 12px 12px 34px;background:#8cc77e;touch-action:pan-x pan-y;position:relative}
+.mapbox svg{display:block;user-select:none;-webkit-user-select:none}
+.mapbox text{font-family:"Sofia Sans",sans-serif;font-weight:800}
+.pin{cursor:pointer}#placebar{background:var(--k);color:#fff;border-radius:7px;padding:12px 14px 16px;margin-bottom:14px}#placebar .go{background:var(--case);color:var(--k);--sh:#8a6a00}#placebar div{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+</style>
+<section id="v-mappa" hidden>
+<div id="placebar" hidden><strong id="ptxt"></strong><div><button class="go" id="pok">Conferma il punto</button><button class="ghost" id="pno">Annulla</button></div></div>
+<div class="mapbar"><h2>Mappa del parco</h2><div><button id="gps">Dove sono</button><button id="zout" aria-label="Riduci">−</button><button id="zin" aria-label="Ingrandisci">+</button></div></div>
+<div class="mapbox" id="mapbox" tabindex="0" aria-label="Mappa"></div>
+<p style="font-size:14px">Orientata come nell'app del parco: l'ovest è in alto, il nord a destra. Le impronte sono gli animali da trovare. Disegno indicativo, contorno basato su dati © OpenStreetMap contributors.</p></section>
+
+<style>
+.panel{padding:18px 16px;border-bottom:3px solid var(--k)}.panel h2{margin-bottom:6px}.panel label:not(.btn){display:block;font-weight:800;margin:10px 0 4px}
+.panel:last-child{border:0}
+#letter{background:var(--case);color:var(--k);white-space:pre-wrap;font-size:20px;line-height:1.4;padding:20px;margin-top:12px;overflow-wrap:anywhere}
+#cv{width:100%;margin-top:12px}.chk{display:flex!important;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--k)}
+</style>
+<section id="v-diario" hidden><div class="scr">
+<div class="panel"><h2>Giocatori</h2><label for="sna">Giocatore rosso</label><input id="sna" maxlength="24"><label for="snb">Giocatore blu</label><input id="snb" maxlength="24"><div id="srv"><label for="sduo">Come giocate</label><select id="sduo"><option value="">Un telefono, a turno</option><option value="a">Due telefoni: questo è il rosso</option><option value="b">Due telefoni: questo è il blu</option></select><label for="scod">Codice della partita</label><input id="scod" autocapitalize="none" autocomplete="off" maxlength="60"></div><p><button class="go" id="sok">Salva</button></p></div>
+<div class="panel"><h2>Sorpresa finale</h2><div id="supshow"></div>
+<details id="supset"><summary class="soft">Prepara la sorpresa</summary><label for="suptxt">Messaggio segreto</label><textarea id="suptxt" rows="4" placeholder="Si apre solo al traguardo"></textarea><label for="supgoal">Animali da trovare per aprirlo</label><input id="supgoal" type="number" inputmode="numeric" min="1" max="72" value="20"><p><button class="go" id="supok">Sigilla il messaggio</button></p></details></div>
+<div class="panel"><h2>Poster della giornata</h2><p>Tutte le foto in un'unica immagine, con i nomi.</p><button class="go" id="mk">Crea il poster</button><canvas id="cv" hidden></canvas><p><button id="dl" class="ghost" hidden>Scarica il poster</button></p></div>
+<div class="panel"><h2>Manca un animale?</h2><label for="cn">Nome</label><input id="cn" maxlength="40"><label for="cz">Zona</label><select id="cz"></select><p><button class="go" id="cadd">Aggiungi al ZoomDex</button></p></div>
+<div class="panel"><h2>Impostazioni</h2><label class="chk"><input type="checkbox" id="oasi"> Abbiamo il biglietto per l'Oasi delle Farfalle</label><p class="soft">Si paga a parte: senza la spunta, i suoi animali non contano nel totale.</p><p id="stat" class="soft" role="status"></p></div>
+</div></section>
+</main>
+
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--case);border-top:3px solid var(--edge);display:flex;justify-content:center;gap:4px;padding:8px 10px;z-index:5}
+nav a{flex:1;max-width:150px;min-height:50px;display:grid;place-items:center;text-decoration:none;color:var(--k);font-weight:800;border-radius:7px}nav a[aria-current=page]{background:var(--k);color:#fff}
+#shut>*{width:76px;height:76px;border-radius:50%;padding:0;margin-top:-34px;border:5px solid var(--case);outline-offset:0}#shut svg{width:36px;height:36px}
+#cam{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:#000;overflow:hidden;color:#fff}#vid{width:100%;height:100%;object-fit:cover}
+.ctop,.cbot{position:absolute;inset:0 0 auto;padding:14px;display:flex;justify-content:space-between;gap:8px;background:var(--case)}.ctop{border-bottom:4px solid var(--k)}.cbot{inset:auto 0 0;display:grid;grid-template-columns:minmax(0,1fr);padding-bottom:24px;border-top:4px solid var(--k);color:var(--k)}.cbot>div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center}#czm{display:flex;gap:10px;align-items:center;font-weight:800}#czm input{flex:1;height:44px;accent-color:var(--k)}
+#cam #snap{width:84px;height:84px;border-radius:50%;background:var(--k);border:8px solid #fffbe9;--sh:#8a6a00}#cam .a{background:var(--fa);--sh:#b0473b}#cam .b{background:var(--fb);--sh:#4d79b3}
+.ret{position:absolute;inset:0;margin:auto;width:min(64vw,300px);aspect-ratio:1;pointer-events:none;--c:linear-gradient(#fff,#fff);background:var(--c) 0 0/34px 4px,var(--c) 0 0/4px 34px,var(--c) 100% 0/34px 4px,var(--c) 100% 0/4px 34px,var(--c) 0 100%/34px 4px,var(--c) 0 100%/4px 34px,var(--c) 100% 100%/34px 4px,var(--c) 100% 100%/4px 34px;background-repeat:no-repeat}
+.shot{position:relative;background:#000}.shot img{display:block;width:100%;max-height:44vh;object-fit:cover}.scan::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--case);animation:sc 1.4s ease-in-out infinite alternate}@keyframes sc{to{top:98%}}
+.tot{font:800 64px/.9 var(--h);margin:6px 0}.say{border-left:0;font-size:18px;font-weight:600;margin:12px 0}
+.pt{position:absolute;inset:auto 0 0;background:#23241fdd;color:#fff;font-size:14px;font-weight:800;text-align:center}
+dialog{border:4px solid var(--k);padding:0;background:var(--scr);color:var(--ink);width:min(100%,560px);max-width:100%;max-height:92dvh;margin:auto auto 0;border-radius:12px 12px 0 0;border-bottom:0;overflow:auto}
+@media(min-width:620px){dialog{margin:auto;border-radius:12px;border-bottom:4px solid var(--k)}}dialog::backdrop{background:#23241fcc}
+.dh{position:sticky;top:0;z-index:2;background:var(--z,var(--case));color:var(--k);padding:12px 14px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.dh h2{font-size:34px}.dh i{font-size:15px;font-style:normal}.dh button{flex:none;--sh:#0004}
+.db{padding:12px 14px 28px}.ind{border-top:2px solid var(--line);padding-block:12px 14px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:10px 0 6px}.strip>*{flex:none;width:104px;height:104px;border-radius:4px;padding:0;overflow:hidden;font-size:15px;position:relative}.strip img{width:100%;height:100%;object-fit:cover}
+#big{width:100%;max-height:56vh;object-fit:contain;background:#000;display:block}
+#toast{position:fixed;inset:auto 14px 116px;margin:auto;width:fit-content;max-width:min(92vw,460px);background:var(--k);color:#fff;padding:12px 16px;border-radius:7px;font-weight:600;z-index:9;border:2px solid var(--case)}
+.new{animation:pop .5s}@keyframes pop{0%{background:var(--case)}}
+</style>
+<nav><a href="#sfida">Sfida</a><a href="#dex">Dex</a><span id="shut"></span><a href="#mappa">Mappa</a><a href="#diario">Diario</a></nav>
+<dialog id="cam" aria-label="Fotocamera"><video id="vid" playsinline muted autoplay></video><div class="ret" aria-hidden="true"></div>
+<div class="ctop"><button id="cwho"></button><button id="cx">Chiudi</button></div><div class="cbot"><label id="czm" hidden>Zoom <input id="zm" type="range"></label><div><label class="btn" id="cgal">Galleria<input class="vh" type="file" accept="image/*" data-shoot=""></label><button id="snap" aria-label="Scatta"></button><button id="cflip">Gira</button></div></div></dialog>
+<dialog id="res" aria-label="Giudizio"></dialog>
+<dialog id="sheet" aria-labelledby="sn"></dialog><dialog id="view" aria-label="Foto"></dialog><div id="toast" role="status" popover="manual"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t-cloven" viewBox="0 0 40 40"><path d="M18 4C8 8 6 22 10 35c5 2 8 0 8-4zM22 4c10 4 12 18 8 31-5 2-8 0-8-4z"/></symbol>
+<symbol id="t-hoof" viewBox="0 0 40 40"><path fill-rule="evenodd" d="M20 4C8 4 5 16 8 35l7-1 5-12 5 12 7 1C35 16 32 4 20 4z"/></symbol>
+<symbol id="t-paw" viewBox="0 0 40 40"><path d="M20 19c7 0 13 8 11 13s-7 2-11 2-9 3-11-2 4-13 11-13z"/><ellipse cx="7" cy="17" rx="4" ry="5"/><ellipse cx="15" cy="9" rx="4" ry="6"/><ellipse cx="25" cy="9" rx="4" ry="6"/><ellipse cx="33" cy="17" rx="4" ry="5"/></symbol>
+<symbol id="t-bird" viewBox="0 0 40 40"><path d="M20 37V22M20 24V4M20 24L6 10M20 24L34 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="t-web" viewBox="0 0 40 40"><path d="M20 37L4 9q7 0 9 4 2-7 7-9 5 2 7 9 2-4 9-4z"/></symbol>
+<symbol id="t-hand" viewBox="0 0 40 40"><path d="M13 22h15c2 9-2 15-8 15s-9-6-7-15z"/><path d="M14 22L11 8M19 21V4M24 21l3-15M28 25l7-11M13 28L4 21" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="t-big" viewBox="0 0 40 40"><path d="M20 14c9 0 14 8 12 15s-7 8-12 8-10-1-12-8 3-15 12-15z"/><ellipse cx="8" cy="12" rx="5" ry="6" transform="rotate(-30 8 12)"/><ellipse cx="20" cy="7" rx="6" ry="5"/><ellipse cx="32" cy="12" rx="5" ry="6" transform="rotate(30 32 12)"/></symbol>
+<symbol id="t-fly" viewBox="0 0 40 40"><path d="M19 20C14 4 2 4 3 13c0 6 6 8 12 8-7 1-9 7-6 11 4 5 10-2 10-10zM21 20C26 4 38 4 37 13c0 6-6 8-12 8 7 1 9 7 6 11-4 5-10-2-10-10z"/></symbol>
+<symbol id="t-leaf" viewBox="0 0 40 40"><path d="M34 5C12 5 4 16 9 29l-5 7 3 1 5-6C27 34 34 24 34 5z"/></symbol>
+<symbol id="t-roo" viewBox="0 0 40 40"><path d="M20 3c5 6 5 20 3 34h-6C15 23 15 9 20 3zM10 14c3 3 4 8 3 13-4-2-6-8-3-13zM30 14c3 5 1 11-3 13-1-5 0-10 3-13z"/></symbol>
+</defs></svg>
+<script src="app.js"></script></body></html>
