@@ -1,0 +1,31 @@
+name: Affina il riconoscimento
+on:
+  workflow_dispatch:
+    inputs:
+      foto: { description: Foto per specie, default: "400" }
+      blocchi: { description: Blocchi della rete da adattare, default: "4" }
+      epoche: { description: Giri sulle foto, default: "8" }
+      salva: { description: 1 per salvare il modello nel repository, default: "1" }
+permissions:
+  contents: write
+jobs:
+  affina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache/restore@v4
+        with: { path: addestramento/dati, key: "foto-${{ inputs.foto }}-x", restore-keys: "foto-${{ inputs.foto }}-" }
+      - run: pip install -r addestramento/requirements.txt onnx && pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install open_clip_torch
+      - run: cd addestramento && python raccogli.py "$FOTO"
+        env: { FOTO: "${{ inputs.foto }}" }
+      - run: cd addestramento && python -u affina.py
+        env: { BLOCCHI: "${{ inputs.blocchi }}", EPOCHE: "${{ inputs.epoche }}", SALVA: "${{ inputs.salva }}" }
+      - if: inputs.salva == '1'
+        run: |
+          git config user.name "zoomdex-bot"
+          git config user.email "zoomdex-bot@users.noreply.github.com"
+          git add -A public/modello addestramento/crediti-foto.csv
+          git diff --cached --quiet || { git commit -m "Riconoscimento affinato sulle specie del parco"; git pull --rebase; git push; }

@@ -8,17 +8,18 @@ const vet = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i =
 const dot = (a, i, b, j) => { let s = 0; for (let k = 0; k < D; k++) s += a[i * D + k] * b[j * D + k]; return s; };
 const soft = (v, t = 100) => { const m = Math.max(...v), e = v.map(x => Math.exp((x - m) * t)), s = e.reduce((a, b) => a + b); return e.map(x => x / s); };
 async function carica() {
-  const parti = [], tot = 45329703; let n = 0, ultimo = 0;
-  for (let i = 0; i < 3; i++) {
-    const url = 'modello/occhio.bin' + i, scorta = self.caches && await caches.open('zoomdex-modello-1').catch(() => null);
-    let r = scorta && await scorta.match(url); const nuovo = !r;
+  const t = await (await fetch('modello/testa.json')).json(); H = { ...t }; for (const k of 'WNPCV') H[k] = vet(t[k]);
+  const nome = t.file || 'occhio.bin', quante = t.parti || 3, tot = t.byte || 45329703, parti = []; let n = 0, ultimo = 0;
+  const scorta = self.caches && await caches.open('zoomdex-modello-1').catch(() => null);
+  for (let i = 0; i < quante; i++) {
+    const url = 'modello/' + nome + i; let r = scorta && await scorta.match(url); const nuovo = !r;
     if (nuovo) { r = await fetch(url); if (!r.ok) throw Error('modello'); }
     const rd = r.body.getReader(), inizio = parti.length;
     for (;;) { const { done, value } = await rd.read(); if (done) break; parti.push(value); n += value.length; const p = Math.min(99, Math.round(n / tot * 100)); if (p !== ultimo) postMessage({ carico: ultimo = p }); }
     if (nuovo && scorta) await scorta.put(url, new Response(new Blob(parti.slice(inizio)))).catch(() => {});
   }
+  if (scorta) for (const q of await scorta.keys()) if (/\.bin\d$/.test(q.url) && !q.url.includes('/' + nome)) await scorta.delete(q);
   const u = new Uint8Array(n); let o = 0; for (const p of parti) { u.set(p, o); o += p.length; }
-  const t = await (await fetch('modello/testa.json')).json(); H = { ...t }; for (const k of 'WNPCV') H[k] = vet(t[k]);
   ses = await ort.InferenceSession.create(u, { executionProviders: ['wasm'] });
 }
 // Viste: centro, immagine intera schiacciata, più una griglia 3x3 di ritagli a metà lato
@@ -37,7 +38,7 @@ function luce(d) { // nitidezza (laplaciano) ed esposizione
   return Math.round(100 * nit * (.35 + .65 * esp));
 }
 async function guarda({ im, ricordi, scelta, vicino = {} }) {
-  const { T, n, g } = viste(im), E = (await ses.run({ x: new ort.Tensor('float32', T, [n, 3, L, L]) })).e.data, K = H.specie.length, Q = H.neg.length;
+  const { T, n, g } = viste(im), U = await ses.run({ x: new ort.Tensor('float32', T, [n, 3, L, L]) }), E = U.e.data, K = H.specie.length, Q = H.neg.length;
   const e = new Float32Array(D); let m = 0; for (let k = 0; k < D; k++) { e[k] = E[k] + E[D + k]; m += e[k] * e[k]; } m = Math.sqrt(m); for (let k = 0; k < D; k++) e[k] /= m;
   // Memoria personale: le foto corrette a mano spingono le specie simili
   const mem = new Float32Array(K); for (const r of ricordi || []) { const i = H.specie.indexOf(r.sp); if (i < 0) continue; const v = r.e instanceof Float32Array ? r.e : Float32Array.from(r.e); mem[i] = Math.max(mem[i], Math.exp(-7 * (1 - dot(e, 0, v, 0)))); }
@@ -45,7 +46,15 @@ async function guarda({ im, ricordi, scelta, vicino = {} }) {
   const tutto = soft(logit(e, 0, 1)), rit = []; for (let i = 2; i < n; i++) rit.push(soft(logit(E, i, 1)));
   const animale = p => p.slice(0, K).reduce((a, b) => a + b, 0);
   const forte = rit.reduce((a, b) => Math.max(...b.slice(0, K)) > Math.max(...a.slice(0, K)) ? b : a), pf = .35 * Math.max(...forte.slice(0, K));
-  const fin = tutto.map((v, i) => v * (1 - pf) + forte[i] * pf), ord = [...fin.keys()].sort((a, b) => fin[b] - fin[a]), spec = ord.filter(i => i < K), nessuno = ord[0] >= K && animale(fin) < .5 || fin[spec[0]] < .12;
+  let fin = tutto.map((v, i) => v * (1 - pf) + forte[i] * pf);
+  if (U.s) { // modello affinato: le specie le decide il ramo addestrato sulle foto, "animale o no" resta al ramo originale
+    const S = U.s.data, bonus = H.specie.map((q, j) => 4 * mem[j] + 60 * (vicino[q] || 0)), riga = v => soft([...Array(K).keys()].map(j => S[v * K + j] + bonus[j]), 1), a = riga(0), b = riga(1);
+    let m = a.map((x, j) => Math.sqrt(x * b[j])), z = m.reduce((x, y) => x + y, 0); m = m.map(x => x / z);
+    let c = null, voto = 0; for (let v = 2; v < n; v++) { const r = riga(v), w = Math.max(...r) * animale(rit[v - 2]); if (w > voto) { voto = w; c = r; } }
+    const pc = .4 * voto * (1 - Math.max(...m)), sicuro = Math.max(...m); let A = animale(fin); const N = 1 - A; if (sicuro > .9 && A > .25) A = Math.max(A, .6);
+    fin = m.map((x, j) => A * (x * (1 - pc) + (c ? c[j] : x) * pc)).concat(fin.slice(K).map(x => x * (1 - A) / Math.max(1e-6, N)));
+  }
+  const ord = [...fin.keys()].sort((a, b) => fin[b] - fin[a]), spec = ord.filter(i => i < K), nessuno = ord[0] >= K && animale(fin) < .5 || fin[spec[0]] < .12;
   const s = scelta ? H.specie.indexOf(scelta) : -1, i = s >= 0 ? s : spec[0];
   // Dove sta l'animale: quanto ogni ritaglio somiglia alla specie rispetto allo sfondo
   const sf = H.neg.map((x, j) => x ? -1 : j).filter(j => j >= 0), pres = []; for (let v = 2; v < n; v++) { const a = dot(E, v, H.W, i), b = Math.max(...sf.map(j => dot(E, v, H.N, j))); pres.push(1 / (1 + Math.exp(-60 * (a - b - .01)))); }

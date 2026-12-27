@@ -1,3 +1,5 @@
 node_modules
 .env
 addestramento/dati
+addestramento/*.onnx
+addestramento/tinyclip.pt
