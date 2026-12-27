@@ -1,7 +1,7 @@
 // ZoomDex: serve la pagina e sincronizza la sfida fra due telefoni. Il riconoscimento gira sul telefono.
 // Nessuna dipendenza. Variabili: CODICE (codice della partita), PORT.
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
-const { CODICE = '', PORT = 3000 } = process.env;
+const { CODICE = '', PORT = 3000, HOST } = process.env;
 const PUB = path.join(__dirname, 'public');
 const TIPI = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.wasm': 'application/wasm' };
 
@@ -82,4 +82,4 @@ http.createServer(async (req, res) => {
     res.writeHead(200, { 'content-type': TIPI[path.extname(f)] || 'application/octet-stream', 'cache-control': /\/vendor\/|\.bin\d$/.test(u) ? 'public, max-age=2592000' : 'no-cache', 'x-content-type-options': 'nosniff', 'permissions-policy': 'camera=(self), geolocation=(self)' });
     fs.createReadStream(f).pipe(res);
   } catch (e) { console.error(e.message); if (!res.headersSent) json(res, 500, { errore: 'server' }); }
-}).listen(PORT, () => console.log('ZoomDex sulla porta ' + PORT + (CODICE ? '' : ', senza partita: manca CODICE')));
+}).listen(+PORT, HOST, () => console.log('ZoomDex sulla porta ' + PORT + (CODICE ? '' : ', senza partita: manca CODICE')));

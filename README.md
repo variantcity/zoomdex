@@ -16,7 +16,13 @@ Ognuno apre l'app sul proprio telefono, scrive il codice della partita e sceglie
 
 ## Metterlo online
 
-È un piccolo server Node senza dipendenze: `CODICE=parola-segreta PORT=3000 node server.js`. Fotocamera e GPS richiedono https, quindi davanti serve un proxy come Caddy o nginx. La prima apertura scarica circa 57 MB: meglio farla sotto Wi-Fi. `render.yaml` serve solo a chi preferisce Render.
+Su un server Linux con Tailscale collegato:
+
+```
+curl -fsSLO https://raw.githubusercontent.com/variantcity/zoomdex/main/installa.sh && sudo bash installa.sh
+```
+
+Lo script crea un servizio isolato e un indirizzo https pubblico con Tailscale Funnel, protetto dal codice della partita. Rilanciarlo aggiorna l'app; `sudo bash installa.sh rimuovi` toglie tutto. La prima apertura scarica il modello (50-70 MB): meglio sotto Wi-Fi.
 
 ## Addestrare il riconoscimento
 
