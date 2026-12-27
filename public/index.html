@@ -88,10 +88,10 @@ header{padding:12px 0 10px}header .in{display:flex;justify-content:space-between
 <section id="v-diario" hidden><div class="scr">
 <div class="panel"><h2>Giocatori</h2><label for="sna">Giocatore rosso</label><input id="sna" maxlength="24"><label for="snb">Giocatore blu</label><input id="snb" maxlength="24"><div id="srv"><label for="sduo">Come giocate</label><select id="sduo"><option value="">Un telefono, a turno</option><option value="a">Due telefoni: questo è il rosso</option><option value="b">Due telefoni: questo è il blu</option></select><label for="scod">Codice della partita</label><input id="scod" autocapitalize="none" autocomplete="off" maxlength="60"></div><p><button class="go" id="sok">Salva</button></p></div>
 <div class="panel"><h2>Sorpresa finale</h2><div id="supshow"></div>
-<details id="supset"><summary class="soft">Prepara la sorpresa</summary><label for="suptxt">Messaggio segreto</label><textarea id="suptxt" rows="4" placeholder="Si apre solo al traguardo"></textarea><label for="supgoal">Animali da trovare per aprirlo</label><input id="supgoal" type="number" inputmode="numeric" min="1" max="72" value="20"><p><button class="go" id="supok">Sigilla il messaggio</button></p></details></div>
+<details id="supset"><summary class="soft">Prepara la sorpresa</summary><label for="suptxt">Messaggio segreto</label><textarea id="suptxt" rows="4" placeholder="Si apre solo al traguardo"></textarea><label for="supgoal">Animali da trovare per aprirlo</label><input id="supgoal" type="number" inputmode="numeric" min="1" max="78" value="20"><p><button class="go" id="supok">Sigilla il messaggio</button></p></details></div>
 <div class="panel"><h2>Poster della giornata</h2><p>Tutte le foto in un'unica immagine, con i nomi.</p><button class="go" id="mk">Crea il poster</button><canvas id="cv" hidden></canvas><p><button id="dl" class="ghost" hidden>Scarica il poster</button></p></div>
 <div class="panel"><h2>Manca un animale?</h2><label for="cn">Nome</label><input id="cn" maxlength="40"><label for="cz">Zona</label><select id="cz"></select><p><button class="go" id="cadd">Aggiungi al ZoomDex</button></p></div>
-<div class="panel"><h2>Impostazioni</h2><label class="chk"><input type="checkbox" id="oasi"> Abbiamo il biglietto per l'Oasi delle Farfalle</label><p class="soft">Si paga a parte: senza la spunta, i suoi animali non contano nel totale.</p><p id="stat" class="soft" role="status"></p></div>
+<div class="panel"><h2>Impostazioni</h2><label class="chk"><input type="checkbox" id="oasi"> Abbiamo il biglietto per l'Oasi delle Farfalle</label><p class="soft">Si paga a parte. Se non lo avete, togli la spunta e i suoi animali non contano.</p><p id="stat" class="soft" role="status"></p></div>
 </div></section>
 </main>
 
@@ -130,6 +130,7 @@ dialog{border:4px solid var(--k);padding:0;background:var(--scr);color:var(--ink
 <symbol id="t-hand" viewBox="0 0 40 40"><path d="M13 22h15c2 9-2 15-8 15s-9-6-7-15z"/><path d="M14 22L11 8M19 21V4M24 21l3-15M28 25l7-11M13 28L4 21" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" fill="none"/></symbol>
 <symbol id="t-big" viewBox="0 0 40 40"><path d="M20 14c9 0 14 8 12 15s-7 8-12 8-10-1-12-8 3-15 12-15z"/><ellipse cx="8" cy="12" rx="5" ry="6" transform="rotate(-30 8 12)"/><ellipse cx="20" cy="7" rx="6" ry="5"/><ellipse cx="32" cy="12" rx="5" ry="6" transform="rotate(30 32 12)"/></symbol>
 <symbol id="t-fly" viewBox="0 0 40 40"><path d="M19 20C14 4 2 4 3 13c0 6 6 8 12 8-7 1-9 7-6 11 4 5 10-2 10-10zM21 20C26 4 38 4 37 13c0 6-6 8-12 8 7 1 9 7 6 11-4 5-10-2-10-10z"/></symbol>
+<symbol id="t-snake" viewBox="0 0 40 40"><path d="M6 33c8 5 13-1 9-7s2-13 9-10 9-3 5-8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="29" cy="7" r="5"/></symbol>
 <symbol id="t-leaf" viewBox="0 0 40 40"><path d="M34 5C12 5 4 16 9 29l-5 7 3 1 5-6C27 34 34 24 34 5z"/></symbol>
 <symbol id="t-roo" viewBox="0 0 40 40"><path d="M20 3c5 6 5 20 3 34h-6C15 23 15 9 20 3zM10 14c3 3 4 8 3 13-4-2-6-8-3-13zM30 14c3 5 1 11-3 13-1-5 0-10 3-13z"/></symbol>
 </defs></svg>

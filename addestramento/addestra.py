@@ -22,12 +22,13 @@ TAXA = dict(catta="Lemur catta", macaco="Eulemur macaco", vari="Varecia variegat
     impala="Aepyceros melampus", blesbok="Damaliscus pygargus", mohrr="Nanger dama", thomson="Eudorcas thomsonii", struzzo="Struthio camelus",
     coronata="Balearica regulorum", yak="Bos mutus", tigre="Panthera tigris", siamango="Symphalangus syndactylus", panda="Ailurus fulgens",
     muntjak="Muntiacus reevesi", istrice="Hystrix cristata", cammello="Camelus bactrianus", gru="Grus grus", pingu="Spheniscus demersus",
-    lontra="Aonyx cinereus", capi="Hydrochoerus hydrochaeris", canguro="Osphranter rufus", wallaby="Notamacropus parma", emu="Dromaius novaehollandiae",
+    lontra="Lutrinae", capi="Hydrochoerus hydrochaeris", canguro="Osphranter rufus", wallaby="Notamacropus parma", emu="Dromaius novaehollandiae",
     harris="Parabuteo unicinctus", steppe="Aquila nipalensis", pellegrino="Falco peregrinus", cilena="Geranoaetus melanoleucus", nibbio="Milvus migrans",
     gufoeu="Bubo bubo", gufobe="Bubo bengalensis", gufoaf="Bubo africanus", marezzato="Strix ocellata", malesia="Strix leptogrammica",
     lappone="Strix nebulosa", barba="Tyto alba", ruppell="Gyps rueppelli", cappuccino="Necrosyrtes monachus", testabianca="Trigonoceps occipitalis",
     seriema="Cariama cristata", cicogna="Ciconia ciconia", farfalla="Papilionoidea", bradipo="Choloepus didactylus", camale="Furcifer pardalis",
-    stecco="Phasmida", foglia="Phylliidae")
+    stecco="Phasmida", foglia="Phylliidae",
+    iguana="Iguana iguana", varano="Varanus", tegu="Salvator", pitone="Pythonidae", boa="Boidae", sulcata="Centrochelys sulcata")
 S = requests.Session(); S.headers["User-Agent"] = "zoomdex-addestramento (progetto personale)"
 
 def elenco(nome):

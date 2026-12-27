@@ -1,7 +1,7 @@
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // Zone: nome, colore, punto predefinito sulla mappa
-const Z={mad:['Madagascar','#b9e05a',313,1784],fat:['Fattoria dei Mondi','#ffc878',620,690],sav:['Savana e leoni','#ffa184',740,1200],asia:['Asia','#cdb78c',660,860],acq:['Pinguini, lontre e capibara','#8fd3ea',608,1436],aus:['Kangaroo Valley','#f5a95f',221,1962],pet:['Anfiteatro di Petra','#d9b3ea',815,903],oasi:['Oasi delle Farfalle','#8cc4ff',455,675]};
+const Z={mad:['Madagascar','#b9e05a',313,1784],fat:['Fattoria dei Mondi','#ffc878',620,690],sav:['Savana e leoni','#ffa184',740,1200],asia:['Asia','#cdb78c',660,860],acq:['Pinguini, lontre e capibara','#8fd3ea',608,1436],aus:['Kangaroo Valley','#f5a95f',221,1962],pet:['Anfiteatro di Petra','#d9b3ea',815,903],oasi:['Oasi delle Farfalle','#8cc4ff',455,675],ret:['Rettilario','#a8cf8e',480,1300,1]};
 const RAR=['','Comune','Raro','Epico','Leggendario'];
 // id|nome|scientifico|zona|luogo|impronta|rarità|x,y sulla mappa|curiosità
 const RAW=`catta|Lemure catta|Lemur catta|mad|Madagascar|hand|1|313,1784|Per scaldarsi si siede al sole a pancia in su e braccia aperte, come in meditazione.
@@ -75,9 +75,15 @@ farfalla|Farfalla|Lepidoptera|oasi|Oasi delle Farfalle|fly|1|413,688|Assaggia co
 bradipo|Bradipo|Folivora|oasi|Oasi delle Farfalle|hand|3|470,667|Scende dall'albero circa una volta a settimana, per andare in bagno.
 camale|Camaleonte|Chamaeleonidae|oasi|Oasi delle Farfalle|hand|3||Muove gli occhi in modo indipendente. Cambia colore anche per umore e temperatura.
 stecco|Insetto stecco|Phasmatodea|oasi|Oasi delle Farfalle|leaf|3||Quando si muove dondola, come un rametto al vento.
-foglia|Insetto foglia|Phylliidae|oasi|Oasi delle Farfalle|leaf|4||Ha persino finti morsi sui bordi per sembrare una foglia vera.`;
+foglia|Insetto foglia|Phylliidae|oasi|Oasi delle Farfalle|leaf|4||Ha persino finti morsi sui bordi per sembrare una foglia vera.
+iguana|Iguana|Iguana iguana|ret|Albero della Vita|hand|2||Ha un terzo occhio sulla testa: non vede immagini, ma avverte luce e ombre.
+varano|Varano|Varanus|ret|Albero della Vita|hand|3||Annusa con la lingua biforcuta, come i serpenti.
+tegu|Tegu|Salvator|ret|Albero della Vita|hand|3||Una lucertola che, nella stagione degli amori, riesce a scaldare il proprio corpo.
+pitone|Pitone|Pythonidae|ret|Albero della Vita|snake|2||La femmina si arrotola intorno alle uova per proteggerle.
+boa|Boa|Boidae|ret|Albero della Vita|snake|3||Molti boa non depongono uova: i piccoli nascono già formati.
+sulcata|Tartaruga sulcata|Centrochelys sulcata|ret|Albero della Vita|big|2||Vive ai margini del Sahara e scava lunghe tane per sfuggire al caldo.`;
 const BASE=RAW.split('\n').map(l=>{const[id,n,sci,z,pl,t,r,xy,f]=l.split('|'),[x,y]=xy?xy.split(',').map(Number):[];return{id,n,sci,z,pl,t,r:+r,x,y,f}});
-let sel='watussi',caps=new Map(),meta={upd:0,oasi:false,hid:[],cus:[],sup:null,pn:{a:'Rosso',b:'Blu'},who:'a',duo:'',cod:'',dev:''},filt='tutti',q='',openSp=null,fresh=null,idb=null,db=null,assets=null,dl=null,busy=false,mem=false;
+let sel='watussi',caps=new Map(),meta={upd:0,senza:false,hid:[],cus:[],sup:null,pn:{a:'Rosso',b:'Blu'},who:'a',duo:'',cod:'',dev:''},filt='tutti',q='',openSp=null,fresh=null,idb=null,db=null,assets=null,dl=null,busy=false,mem=false;
 const all=()=>[...BASE,...(meta.cus||[]).map(c=>({...c,sci:'',pl:Z[c.z]?.[0]||'',t:'paw',r:2,f:'Aggiunto da voi.'}))].filter(s=>Z[s.z]),sp=id=>all().find(s=>s.id===id);
 const live=()=>[...caps.values()].filter(c=>!c.del).sort((a,b)=>a.at-b.at),of=id=>live().filter(c=>c.sp===id);
 const pn=k=>meta.pn?.[k]||(k==='a'?'Rosso':'Blu'),me1=()=>meta.duo||meta.who||'a',fmt=n=>n.toLocaleString('it-IT',{useGrouping:'always'});
@@ -86,7 +92,9 @@ const MUL=[1,1,1.1,1.25,1.5],c100=v=>Math.max(0,Math.min(100,+v||0));
 const pts=c=>{const j=c.j,s=sp(c.sp);if(!j||!s||j.vera===false)return 0;return Math.round((c100(j.posa)*40+c100(j.grand)*30+c100(j.inq)*20+c100(j.luce)*10+Math.max(0,Math.min(3,(+j.n||1)-1))*300)*MUL[s.r]/10)*10};
 const best=k=>{const m=new Map();for(const c of live())if((c.by||'a')===k&&c.sp){const o=m.get(c.sp);if(!o||pts(c)>pts(o))m.set(c.sp,c)}return m},total=k=>[...best(k).values()].reduce((a,c)=>a+pts(c),0);
 const wait=()=>live().filter(c=>!c.j&&!c.far&&c.blob);
-const counts=s=>!(meta.hid||[]).includes(s.id)&&(s.z!=='oasi'||meta.oasi)||of(s.id).length>0;
+// «Oggi non visibile» vale solo per il giorno in cui lo segni
+const oggi=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()},via=id=>(meta.hid||[]).includes(id+'@'+oggi());
+const counts=s=>!via(s.id)&&(s.z!=='oasi'||!meta.senza)||of(s.id).length>0;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const urls=new Map(),src=c=>{if(c.blob){if(!urls.has(c.id))urls.set(c.id,URL.createObjectURL(c.blob));return urls.get(c.id)}return /^[\w.-]+$/.test(c.asset||'')?'/_blob/'+c.asset:''};
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;try{t.hidePopover()}catch{}try{t.showPopover()}catch{}clearTimeout(tt);tt=setTimeout(()=>{try{t.hidePopover()}catch{}},4200)};
@@ -103,7 +111,7 @@ async function pump(){if(!db||busy)return;busy=true;try{
   else{if(!c.asset){if(!assets||!c.blob)continue;c.asset=(await assets.upload(c.blob)).id}
    await db.doc('caps/'+c.id).set({sp:c.sp,ind:c.ind,name:c.name||'',note:c.note||'',at:c.at,x:c.x??null,y:c.y??null,loc:c.loc||'',asset:c.asset,by:c.by||'a',j:c.j||null,upd:u})}
   if(c.upd===u)c.dirty=0;await put(c,false)}
- if(meta.dirty){const u=meta.upd;await db.doc('meta/state').set({upd:u,oasi:!!meta.oasi,hid:meta.hid||[],cus:meta.cus||[],sup:meta.sup||null,pn:meta.pn||null,who:me1()});if(meta.upd===u)meta.dirty=0;await putMeta(false)}
+ if(meta.dirty){const u=meta.upd;await db.doc('meta/state').set({upd:u,senza:!!meta.senza,hid:meta.hid||[],cus:meta.cus||[],sup:meta.sup||null,pn:meta.pn||null,who:me1()});if(meta.upd===u)meta.dirty=0;await putMeta(false)}
 }catch(e){console.warn(e)}busy=false;stat()}
 const fillLater=()=>setTimeout(()=>{if(document.activeElement?.closest?.('#v-diario'))return;$('sna').value=pn('a');$('snb').value=pn('b')},0);
 async function cloud(){if(!window.claude?.use)return;const u=n=>window.claude.use(n).catch(()=>null);
@@ -153,7 +161,7 @@ Usa tutta la scala, con lo stesso metro per tutti:
 - inq: 100 se è ben collocato e intero, meno se è tagliato, coperto o decentrato senza motivo.
 - luce: nitidezza ed esposizione.
 - txt: commento spiritoso e gentile sulla posa, massimo 18 parole, senza citare i punteggi.`}
-async function ask(c,scelta=''){if(!inClaude){const im=await createImageBitmap(await shrink(c.blob,900)),pr={};if(c.x!=null)for(const s of all()){const x=s.x??Z[s.z][2],y=s.y??Z[s.z][3];pr[s.id]=.02*Math.exp(-Math.hypot(x-c.x,y-c.y)/150)}
+async function ask(c,scelta=''){if(!inClaude){const im=await createImageBitmap(await shrink(c.blob,900)),pr={};if(c.x!=null)for(const s of all()){if(Z[s.z][4])continue;const x=s.x??Z[s.z][2],y=s.y??Z[s.z][3];pr[s.id]=.02*Math.exp(-Math.hypot(x-c.x,y-c.y)/150)}
   const r=await eyeGo({im,scelta,vicino:pr,ricordi:live().filter(o=>o.imp&&o.e&&o.id!==c.id).map(o=>({sp:o.sp,e:o.e}))},[im]);c.e=r.e;return{sp:sp(r.sp)?r.sp:'',alt:r.alt.filter(a=>sp(a)).slice(0,2),altro:r.altro,n:r.n,vera:r.vera,posa:r.posa,grand:r.grand,inq:r.inq,luce:r.luce,txt:FRASI[r.gesto]||''}}
  const img=await shrink(c.blob,1024),q=prompt1(c);let j;if(!sample)throw Error('no');j=await sample.json(q,{images:[img],cache:false});
  if(!j||typeof j!=='object')throw Error('no');return{sp:sp(j.sp)?j.sp:'',alt:(Array.isArray(j.alt)?j.alt:[]).filter(a=>sp(a)).slice(0,2),altro:String(j.altro||'').slice(0,40),n:Math.max(1,Math.min(50,Math.round(+j.n)||1)),vera:j.vera!==false,posa:c100(j.posa),grand:c100(j.grand),inq:c100(j.inq),luce:c100(j.luce),txt:String(j.txt||'').slice(0,200)}}
@@ -228,15 +236,15 @@ function render(){const A=all(),T=A.filter(counts),got=T.filter(s=>of(s.id).leng
  $('chips').innerHTML=[['tutti','Tutti'],['no','Da trovare'],['si','Trovati'],...Object.entries(Z).map(([i,z])=>[i,z[0]])].map(([i,t])=>`<button data-f="${i}" aria-pressed="${filt===i}">${t}</button>`).join('');
  const Q=q.toLowerCase();let h='';
  for(const[z,[zn,col]]of Object.entries(Z)){const L=A.filter(s=>s.z===z),V=L.filter(s=>{const c=of(s.id);return(!Z[filt]||filt===z)&&(filt!=='no'||!c.length&&counts(s))&&(filt!=='si'||c.length)&&(!Q||(s.n+' '+s.pl+' '+c.map(i=>i.name).join(' ')).toLowerCase().includes(Q))});if(!V.length)continue;
-  h+=`<h2 class="zone" style="--z:${col}"><span>${zn}</span><span>${L.filter(s=>of(s.id).length).length}/${L.length}</span></h2>`+V.map(s=>{const c=of(s.id),names=[...new Set(c.map(i=>i.name).filter(Boolean))],b=c.length?c.reduce((m,x)=>pts(x)>pts(m)?x:m):null;return`<button class="en ${counts(s)?'':'off'} ${fresh===s.id?'new':''}" data-sp="${esc(s.id)}" aria-pressed="${sel===s.id}"><span class="no">${num(s.id)}</span><span class="th">${b?`<img alt="" loading="lazy" src="${src(b)}">`:`<svg fill="currentColor"><use href="#t-${s.t}"/></svg>`}</span><span class="nm"><b>${esc(s.n)}</b>${names.length?`<small>${esc(names.join(', '))}</small>`:counts(s)?'':'<small>Non conteggiato</small>'}</span><span class="sc">${b?.j?fmt(pts(b)):''}</span></button>`}).join('')}
+  h+=`<h2 class="zone" style="--z:${col}"><span>${zn}</span><span>${L.filter(s=>of(s.id).length).length}/${L.length}</span></h2>`+V.map(s=>{const c=of(s.id),names=[...new Set(c.map(i=>i.name).filter(Boolean))],b=c.length?c.reduce((m,x)=>pts(x)>pts(m)?x:m):null;return`<button class="en ${counts(s)?'':'off'} ${fresh===s.id?'new':''}" data-sp="${esc(s.id)}" aria-pressed="${sel===s.id}"><span class="no">${num(s.id)}</span><span class="th">${b?`<img alt="" loading="lazy" src="${src(b)}">`:`<svg fill="currentColor"><use href="#t-${s.t}"/></svg>`}</span><span class="nm"><b>${esc(s.n)}</b>${names.length?`<small>${esc(names.join(', '))}</small>`:via(s.id)?'<small>Oggi non visibile</small>':counts(s)?'':'<small>Non conteggiato</small>'}</span><span class="sc">${b?.j?fmt(pts(b)):''}</span></button>`}).join('')}
  mon();
  $('dex').innerHTML=h||'<p class="panel">Nessun animale qui. Prova un altro filtro.</p>';fresh=null;
- $('oasi').checked=!!meta.oasi;supr();draw()}
+ $('oasi').checked=!meta.senza;supr();draw()}
 $('chips').onclick=e=>{const f=e.target.dataset.f;if(f){filt=f;const x=$('chips').scrollLeft;render();$('chips').scrollLeft=x}};
 $('q').oninput=e=>{q=e.target.value;render()};
 const num=id=>String(all().findIndex(s=>s.id===id)+1).padStart(3,'0');
 function mon(){const s=sp(sel)||all()[0],c=of(s.id),b=c.length?c.reduce((m,x)=>pts(x)>pts(m)?x:m):null,v=k=>{const x=best(k).get(s.id);return x?fmt(pts(x)):'manca'};
- $('mon').innerHTML=`<div class="mp" style="--z:${Z[s.z][1]}">${b?`<img alt="${esc(s.n)}" src="${src(b)}">`:`<svg fill="currentColor"><use href="#t-${s.t}"/></svg>`}</div><div class="mt"><span class="no">N. ${num(s.id)}</span><h2>${esc(s.n)}</h2><p>${esc(s.pl)}. ${RAR[s.r]}.</p><dl><dt class="ka">${esc(pn('a'))}</dt><dd>${v('a')}</dd><dt class="kb">${esc(pn('b'))}</dt><dd>${v('b')}</dd></dl></div>`;$('mk2').innerHTML=`<button data-open>Apri scheda</button>${cam(s.id,'','Fotografa','go')}`}
+ $('mon').innerHTML=`<div class="mp" style="--z:${Z[s.z][1]}">${b?`<img alt="${esc(s.n)}" src="${src(b)}">`:`<svg fill="currentColor"><use href="#t-${s.t}"/></svg>`}</div><div class="mt"><span class="no">N. ${num(s.id)}</span><h2>${esc(s.n)}</h2><p>${esc(s.pl)}. ${via(s.id)?'Oggi non visibile':RAR[s.r]}.</p><dl><dt class="ka">${esc(pn('a'))}</dt><dd>${v('a')}</dd><dt class="kb">${esc(pn('b'))}</dt><dd>${v('b')}</dd></dl></div>`;$('mk2').innerHTML=`<button data-open>Apri scheda</button>${cam(s.id,'','Fotografa','go')}`}
 $('mk2').onclick=e=>{if('open'in(e.target.dataset||{}))sheet(sel)};
 $('dex').onclick=e=>{const b=e.target.closest('[data-sp]');if(!b)return;sel=b.dataset.sp;document.querySelectorAll('.en').forEach(x=>x.setAttribute('aria-pressed',x===b));mon()};
 
@@ -244,11 +252,11 @@ function sheet(id){const s=sp(id);if(!s)return;openSp=id;sel=id;const D=$('sheet
  D.style.setProperty('--z',Z[s.z][1]);
  D.innerHTML=`<div class="dh"><div><h2 id="sn">${esc(s.n)}</h2><i>${esc(s.sci)}</i></div><button data-x>Chiudi</button></div><div class="db"><p><b>${esc(s.pl)}.</b> ${RAR[s.r]}. ${esc(s.f)}</p>`+
  [...g].map(([k,L])=>`<div class="ind"><label class="soft" for="n-${k}">Nome dell'esemplare ${++i}</label><input id="n-${k}" data-name="${k}" maxlength="30" ${L.every(c=>c.far)?"readonly":""} placeholder="Come si chiama?" value="${esc(L[0].name)}"><div class="strip">${L.map(c=>`<button data-view="${c.id}" aria-label="Apri la foto"><img alt="" src="${src(c)}"><span class="pt">${c.j?fmt(pts(c)):esc(pn(c.by||'a'))}</span></button>`).join('')}${cam(id,k,'Altra foto','ghost')}</div></div>`).join('')+
- `<p style="display:grid;gap:8px;margin-top:16px">${cam(id,'',g.size?'Fotografa un altro esemplare':'Fotografa','go')}${gal(id,'','Dalla galleria','ghost')}${g.size?'':`<button class="ghost" data-hid>${(meta.hid||[]).includes(id)?'Rimetti fra quelli da trovare':'Oggi non si vede: non contarlo'}</button>`}${id.startsWith('c-')&&!g.size?'<button class="ghost" data-rm>Togli dal ZoomDex</button>':''}</p></div>`;
+ `<p style="display:grid;gap:8px;margin-top:16px">${cam(id,'',g.size?'Fotografa un altro esemplare':'Fotografa','go')}${gal(id,'','Dalla galleria','ghost')}<button class="ghost" data-hid aria-pressed="${via(id)}">${via(id)?'Oggi non visibile: annulla':'Oggi non visibile'}</button>${id.startsWith('c-')&&!g.size?'<button class="ghost" data-rm>Togli dal ZoomDex</button>':''}</p></div>`;
  if(!D.open)D.showModal()}
 $('sheet').addEventListener('change',async e=>{const k=e.target.dataset.name;if(!k)return;const v=e.target.value.trim();for(const c of of(openSp).filter(c=>c.ind===k&&!c.far)){c.name=v;await put(c)}render()});
 $('sheet').onclick=e=>{const t=e.target.closest('button');if(e.target===$('sheet')||t&&'x'in t.dataset)return $('sheet').close();if(!t)return;if(t.dataset.view)view(t.dataset.view);
- if('hid'in t.dataset){const h=new Set(meta.hid);h.has(openSp)?h.delete(openSp):h.add(openSp);meta.hid=[...h];putMeta();render();sheet(openSp)}
+ if('hid'in t.dataset){const k=openSp+'@'+oggi(),su=!via(openSp);meta.hid=[...(meta.hid||[]).filter(h=>h!==k&&h.endsWith('@'+oggi())),...(su?[k]:[])];putMeta();render();sheet(openSp);toast(su?sp(openSp).n+': per oggi non conta nel totale.':sp(openSp).n+': conta di nuovo.')}
  if('rm'in t.dataset){meta.cus=meta.cus.filter(c=>c.id!==openSp);putMeta();$('sheet').close();render()}};
 
 function view(id){const c=caps.get(id),D=$('view');if(!c||c.del)return;const s=sp(c.sp);D.style.setProperty('--z',Z[s?.z||'mad'][1]);
@@ -300,7 +308,7 @@ function checkSup(){const s=meta.sup;if(s&&!s.open&&nGot()===+s.goal)setTimeout(
 $('supok').onclick=()=>{const t=$('suptxt').value.trim();if(!t)return toast('Scrivi prima il messaggio.');meta.sup={txt:t,goal:Math.max(1,+$('supgoal').value||20),open:false,upd:Date.now()};putMeta();$('suptxt').value='';$('supset').open=false;supr();toast('Messaggio sigillato.')};
 const fillSet=()=>{$('sna').value=pn('a');$('snb').value=pn('b');$('sduo').value=meta.duo||'';$('scod').value=meta.cod||''};
 $('sok').onclick=async()=>{meta.pn={a:$('sna').value.trim()||'Rosso',b:$('snb').value.trim()||'Blu'};meta.duo=inClaude?'':$('sduo').value;meta.cod=$('scod').value.trim();putMeta();render();if(inClaude||!meta.cod)return toast(meta.duo?'Per giocare in due telefoni serve il codice.':'Salvato.');try{await post('/api/entra',{});toast('Tutto pronto: si gioca.');sboot='';sent.clear();hello()}catch(e){toast(ERR[e.code]||'Salvato, ma il server non risponde.')}};
-$('oasi').onchange=e=>{meta.oasi=e.target.checked;putMeta();render()};
+$('oasi').onchange=e=>{meta.senza=!e.target.checked;putMeta();render()};
 $('cz').innerHTML=Object.entries(Z).map(([i,z])=>`<option value="${i}">${z[0]}</option>`).join('');
 $('cadd').onclick=()=>{const n=$('cn').value.trim();if(!n)return toast('Scrivi il nome dell\'animale.');meta.cus=[...(meta.cus||[]),{id:'c-'+uid(),n,z:$('cz').value}];putMeta();$('cn').value='';render();toast(n+' aggiunto.')};
 $('mk').onclick=async()=>{const L=live();if(!L.length)return toast('Prima serve almeno una foto.');const cv=$('cv'),x=cv.getContext('2d'),C=Math.max(2,Math.min(6,Math.ceil(Math.sqrt(L.length)))),W=1200,g=18,s=(W-g*(C+1))/C,rh=s+44;cv.width=W;cv.height=190+Math.ceil(L.length/C)*(rh+g)+g;await document.fonts.load('800 60px "Sofia Sans Extra Condensed"').catch(()=>{});

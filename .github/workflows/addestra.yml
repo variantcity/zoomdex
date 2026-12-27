@@ -4,7 +4,7 @@ on:
     inputs:
       foto:
         description: Foto per specie
-        default: "150"
+        default: "400"
 permissions:
   contents: write
 jobs:

@@ -18,7 +18,7 @@ Sfida fotografica per due al bioparco ZOOM Torino. Si inquadra, si scatta, l'app
 
 ## Addestrare il riconoscimento
 
-Scheda **Actions > Addestra il riconoscimento > Run workflow**. Scarica da iNaturalist le foto a licenza aperta di quasi tutte le specie (150 l'una se disponibili), addestra l'ultimo strato e misura la precisione su foto tenute da parte. Se migliora, salva `public/modello/testa.json` e l'elenco degli autori in `addestramento/crediti-foto.csv`; Render si aggiorna da solo.
+Scheda **Actions > Addestra il riconoscimento > Run workflow**. Scarica da iNaturalist le foto a licenza aperta di quasi tutte le specie (fino a 400 l'una se disponibili), addestra l'ultimo strato e misura la precisione su foto tenute da parte. Se migliora, salva `public/modello/testa.json` e l'elenco degli autori in `addestramento/crediti-foto.csv`; Render si aggiorna da solo.
 
 Alcune foto hanno licenza CC BY-NC: il modello addestrato è per uso personale, non commerciale.
 

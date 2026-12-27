@@ -1,4 +1,4 @@
-const C='zoomdex-3',M='zoomdex-modello-1',FISSI=/\/vendor\/|\.bin\d$/;
+const C='zoomdex-4',M='zoomdex-modello-1',FISSI=/\/vendor\/|\.bin\d$/;
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(Promise.all([caches.open(M).then(c=>c.addAll(['vendor/ort.wasm.min.js','vendor/ort-wasm-simd-threaded.mjs','vendor/ort-wasm-simd-threaded.wasm'])),caches.open(C).then(c=>c.addAll(['./','app.js','occhio.js','modello/testa.json','manifest.webmanifest','icon.svg']))]))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==M).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Il modello si scarica una volta sola. Il resto: rete prima, copia salvata se manca la connessione. Le chiamate al server non si salvano.
