@@ -10,15 +10,17 @@ Sfida fotografica per due al bioparco ZOOM Torino. Si inquadra, si scatta, l'app
 - Le foto a schermi, cartelli e peluche valgono zero.
 - Se l'app sbaglia animale lo si corregge, e da quella foto impara.
 
-## Pubblicarlo su Render (piano gratuito)
+## Sfida in diretta
 
-1. **New > Blueprint**, scegli questo repository.
-2. Inserisci `CODICE`, una parola scelta da voi: si scrive una volta su ogni telefono.
-3. Apri l'indirizzo sui due telefoni sotto Wi-Fi. La prima volta si scaricano circa 57 MB, poi funziona anche senza rete.
+Ognuno apre l'app sul proprio telefono, scrive il codice della partita e sceglie nome, colore e animale preferito (78 ritratti). I punteggi si aggiornano sull'altro telefono appena una foto viene giudicata. Senza rete si continua a giocare e i punti arrivano quando torna.
+
+## Metterlo online
+
+È un piccolo server Node senza dipendenze: `CODICE=parola-segreta PORT=3000 node server.js`. Fotocamera e GPS richiedono https, quindi davanti serve un proxy come Caddy o nginx. La prima apertura scarica circa 57 MB: meglio farla sotto Wi-Fi. `render.yaml` serve solo a chi preferisce Render.
 
 ## Addestrare il riconoscimento
 
-Scheda **Actions > Addestra il riconoscimento > Run workflow**. Scarica da iNaturalist le foto a licenza aperta di quasi tutte le specie (fino a 400 l'una se disponibili), addestra l'ultimo strato e misura la precisione su foto tenute da parte. Se migliora, salva `public/modello/testa.json` e l'elenco degli autori in `addestramento/crediti-foto.csv`; Render si aggiorna da solo.
+Scheda **Actions > Addestra il riconoscimento > Run workflow**. Scarica da iNaturalist le foto a licenza aperta di quasi tutte le specie (fino a 400 l'una se disponibili), addestra l'ultimo strato e misura la precisione su foto tenute da parte. Se migliora, salva `public/modello/testa.json` e l'elenco degli autori in `addestramento/crediti-foto.csv`.
 
 Alcune foto hanno licenza CC BY-NC: il modello addestrato è per uso personale, non commerciale.
 
@@ -34,6 +36,7 @@ Foto intere e giudizio restano sul telefono. Una miniatura passa dal server, che
 
 - `server.js`: pagina e sincronizzazione fra i telefoni.
 - `public/app.js`: gioco, elenco animali, mappa.
+- `public/avatar.js`: ritratti degli animali.
 - `public/occhio.js`: riconoscimento e punteggi.
 - `public/modello/`: modello visivo in tre parti e vettori delle specie.
 - `addestramento/`: script di addestramento.

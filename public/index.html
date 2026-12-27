@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--case:light-dark(#ffcc18,#eab308);--edge:light-dark(#d9a300,#b88700);--k:#23241f;--scr:light-dark(#f6f8f1,#20231d);--ink:light-dark(#23241f,#f0f3e8);--soft:light-dark(#575a4e,#b9bdae);--line:light-dark(#d5d9c9,#43473c);--a:light-dark(#cf2f22,#ff8a7d);--b:light-dark(#1d62c4,#8fbcff);--fa:#ff9d92;--fb:#9cc3f5;--h:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
+:root{color-scheme:light dark;--case:light-dark(#ffcc18,#eab308);--edge:light-dark(#d9a300,#b88700);--k:#23241f;--scr:light-dark(#f6f8f1,#20231d);--ink:light-dark(#23241f,#f0f3e8);--soft:light-dark(#575a4e,#b9bdae);--line:light-dark(#d5d9c9,#43473c);--a:light-dark(#cf2f22,#ff8a7d);--b:light-dark(#1d62c4,#8fbcff);--ma:#cf2f22;--mb:#1d62c4;--fa:#ff9d92;--fb:#9cc3f5;--h:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--case);color:var(--k);font:16px/1.45 "Sofia Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:100px}
@@ -22,6 +22,7 @@ main,.in{max-width:1080px;margin:auto;padding-inline:14px}p{margin:.5em 0}.soft{
 /* Schermo incassato nella scocca */
 .scr{background:var(--scr);color:var(--ink);border:4px solid var(--k);border-radius:12px 12px 12px 34px;box-shadow:0 3px 0 #fff6;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.av{flex:none;width:34px;height:34px;display:block}
 </style></head><body>
 <style>
 header{padding:12px 0 10px}header .in{display:flex;justify-content:space-between;align-items:center;gap:12px}header h1{font-size:40px}
@@ -32,9 +33,9 @@ header{padding:12px 0 10px}header .in{display:flex;justify-content:space-between
 
 <main><p id="eye" role="status" hidden></p>
 <style>
-.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:14px 16px 0}.pl strong{display:block;font-size:17px;overflow-wrap:anywhere}.pl b{display:block;font:800 clamp(38px,11.5vw,76px)/.9 var(--h)}.pl small{font-size:14px;color:var(--soft)}.pl b{color:var(--a)}.pl.b{text-align:right}.pl.b b{color:var(--b)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:14px 16px 0}.pl strong{display:flex;align-items:center;gap:8px;font-size:17px;line-height:1.1;overflow-wrap:anywhere;min-height:52px}.pl.b strong{flex-direction:row-reverse}.pl .av{width:52px;height:52px}.su{animation:su .7s}@keyframes su{30%{transform:scale(1.12)}}.pl b{display:block;font:800 clamp(38px,11.5vw,76px)/.9 var(--h)}.pl small{font-size:14px;color:var(--soft)}.pl b{color:var(--a)}.pl.b{text-align:right}.pl.b b{color:var(--b)}
 #ox{grid-column:1/-1;display:block;width:100%;max-width:400px;margin:0 auto}#ox rect{transition:y .9s,height .9s}
-.turn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}.turn [aria-pressed=true]{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}.turn .a[aria-pressed=true]{background:var(--fa);--sh:#b0473b}.turn .b[aria-pressed=true]{background:var(--fb);--sh:#4d79b3}
+.turn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}.turn [aria-pressed=true]{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}.turn .a[aria-pressed=true]{background:var(--fa);--sh:var(--ma)}.turn .b[aria-pressed=true]{background:var(--fb);--sh:var(--mb)}
 .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;margin:16px 0 20px}.row>*{padding-inline:8px}
 .body{padding:16px}.body h2+*{margin-top:8px}#wait:not(:empty){margin-bottom:20px}
 .rules{display:grid;gap:8px}.rules div{display:grid;grid-template-columns:6.4em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:600}.bar{height:12px;background:var(--line)}.bar i{display:block;height:100%;background:var(--ink)}.rules span:last-child{text-align:right;font-variant-numeric:tabular-nums}
@@ -44,7 +45,7 @@ header{padding:12px 0 10px}header .in{display:flex;justify-content:space-between
 <svg id="ox" viewBox="0 0 360 222" role="img" aria-label="Bue watussi: ogni corno si riempie con i punti di un giocatore">
 <defs><path id="h" d="M150 156C70 172 6 104 58 8C62 82 104 112 164 114Z"/><clipPath id="hc"><use href="#h"/><use href="#h" transform="matrix(-1 0 0 1 360 0)"/></clipPath></defs>
 <g fill="#fff" stroke="#23241f" stroke-width="5" stroke-linejoin="round"><use href="#h"/><use href="#h" transform="matrix(-1 0 0 1 360 0)"/></g>
-<g clip-path="url(#hc)"><rect id="fa" x="0" y="170" width="180" height="0" fill="#cf2f22"/><rect id="fb" x="180" y="170" width="180" height="0" fill="#1d62c4"/></g>
+<g clip-path="url(#hc)"><rect id="fa" x="0" y="170" width="180" height="0" style="fill:var(--ma)"/><rect id="fb" x="180" y="170" width="180" height="0" style="fill:var(--mb)"/></g>
 <path d="M128 158C96 146 74 156 62 176c24 16 50 14 70 2zM232 158c32-12 54-2 66 18-24 16-50 14-70 2z" fill="#6f2a1c"/>
 <path d="M126 134c16-22 92-22 108 0 8 30-4 62-10 116h-88c-6-54-18-86-10-116z" fill="#a4452b"/>
 <path d="M180 118c26 0 46 6 54 16 8 30-4 62-10 116h-44z" fill="#8a3522"/>
@@ -86,12 +87,12 @@ header{padding:12px 0 10px}header .in{display:flex;justify-content:space-between
 #cv{width:100%;margin-top:12px}.chk{display:flex!important;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--k)}
 </style>
 <section id="v-diario" hidden><div class="scr">
-<div class="panel"><h2>Giocatori</h2><label for="sna">Giocatore rosso</label><input id="sna" maxlength="24"><label for="snb">Giocatore blu</label><input id="snb" maxlength="24"><div id="srv"><label for="sduo">Come giocate</label><select id="sduo"><option value="">Un telefono, a turno</option><option value="a">Due telefoni: questo è il rosso</option><option value="b">Due telefoni: questo è il blu</option></select><label for="scod">Codice della partita</label><input id="scod" autocapitalize="none" autocomplete="off" maxlength="60"></div><p><button class="go" id="sok">Salva</button></p></div>
+<div class="panel"><h2>Giocatori</h2><div id="gio"></div></div>
 <div class="panel"><h2>Sorpresa finale</h2><div id="supshow"></div>
 <details id="supset"><summary class="soft">Prepara la sorpresa</summary><label for="suptxt">Messaggio segreto</label><textarea id="suptxt" rows="4" placeholder="Si apre solo al traguardo"></textarea><label for="supgoal">Animali da trovare per aprirlo</label><input id="supgoal" type="number" inputmode="numeric" min="1" max="78" value="20"><p><button class="go" id="supok">Sigilla il messaggio</button></p></details></div>
 <div class="panel"><h2>Poster della giornata</h2><p>Tutte le foto in un'unica immagine, con i nomi.</p><button class="go" id="mk">Crea il poster</button><canvas id="cv" hidden></canvas><p><button id="dl" class="ghost" hidden>Scarica il poster</button></p></div>
 <div class="panel"><h2>Manca un animale?</h2><label for="cn">Nome</label><input id="cn" maxlength="40"><label for="cz">Zona</label><select id="cz"></select><p><button class="go" id="cadd">Aggiungi al ZoomDex</button></p></div>
-<div class="panel"><h2>Impostazioni</h2><label class="chk"><input type="checkbox" id="oasi"> Abbiamo il biglietto per l'Oasi delle Farfalle</label><p class="soft">Si paga a parte. Se non lo avete, togli la spunta e i suoi animali non contano.</p><p id="stat" class="soft" role="status"></p></div>
+<div class="panel"><h2>Impostazioni</h2><label class="chk"><input type="checkbox" id="oasi"> Abbiamo il biglietto per l'Oasi delle Farfalle</label><p class="soft">Si paga a parte. Se non lo avete, togli la spunta e i suoi animali non contano.</p><p id="stat" class="soft" role="status"></p><button id="zero">Ricomincia da zero</button><p class="soft">Elimina le foto scattate con questo telefono. Utile dopo le prove, prima della gita.</p></div>
 </div></section>
 </main>
 
@@ -101,7 +102,7 @@ nav a{flex:1;max-width:150px;min-height:50px;display:grid;place-items:center;tex
 #shut>*{width:76px;height:76px;border-radius:50%;padding:0;margin-top:-34px;border:5px solid var(--case);outline-offset:0}#shut svg{width:36px;height:36px}
 #cam{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:#000;overflow:hidden;color:#fff}#vid{width:100%;height:100%;object-fit:cover}
 .ctop,.cbot{position:absolute;inset:0 0 auto;padding:14px;display:flex;justify-content:space-between;gap:8px;background:var(--case)}.ctop{border-bottom:4px solid var(--k)}.cbot{inset:auto 0 0;display:grid;grid-template-columns:minmax(0,1fr);padding-bottom:24px;border-top:4px solid var(--k);color:var(--k)}.cbot>div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center}#czm{display:flex;gap:10px;align-items:center;font-weight:800}#czm input{flex:1;height:44px;accent-color:var(--k)}
-#cam #snap{width:84px;height:84px;border-radius:50%;background:var(--k);border:8px solid #fffbe9;--sh:#8a6a00}#cam .a{background:var(--fa);--sh:#b0473b}#cam .b{background:var(--fb);--sh:#4d79b3}
+#cam #snap{width:84px;height:84px;border-radius:50%;background:var(--k);border:8px solid #fffbe9;--sh:#8a6a00}#cam .a{background:var(--fa);--sh:var(--ma)}#cam .b{background:var(--fb);--sh:var(--mb)}
 .ret{position:absolute;inset:0;margin:auto;width:min(64vw,300px);aspect-ratio:1;pointer-events:none;--c:linear-gradient(#fff,#fff);background:var(--c) 0 0/34px 4px,var(--c) 0 0/4px 34px,var(--c) 100% 0/34px 4px,var(--c) 100% 0/4px 34px,var(--c) 0 100%/34px 4px,var(--c) 0 100%/4px 34px,var(--c) 100% 100%/34px 4px,var(--c) 100% 100%/4px 34px;background-repeat:no-repeat}
 .shot{position:relative;background:#000}.shot img{display:block;width:100%;max-height:44vh;object-fit:cover}.scan::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--case);animation:sc 1.4s ease-in-out infinite alternate}@keyframes sc{to{top:98%}}
 .tot{font:800 64px/.9 var(--h);margin:6px 0}.say{border-left:0;font-size:18px;font-weight:600;margin:12px 0}
@@ -113,12 +114,19 @@ dialog{border:4px solid var(--k);padding:0;background:var(--scr);color:var(--ink
 .strip{display:flex;gap:10px;overflow-x:auto;padding:10px 0 6px}.strip>*{flex:none;width:104px;height:104px;border-radius:4px;padding:0;overflow:hidden;font-size:15px;position:relative}.strip img{width:100%;height:100%;object-fit:cover}
 #big{width:100%;max-height:56vh;object-fit:contain;background:#000;display:block}
 #toast{position:fixed;inset:auto 14px 116px;margin:auto;width:fit-content;max-width:min(92vw,460px);background:var(--k);color:#fff;padding:12px 16px;border-radius:7px;font-weight:600;z-index:9;border:2px solid var(--case)}
+.gp{display:flex;align-items:center;gap:12px;padding:8px 0}.gp .av{width:52px;height:52px}.gp span{flex:1}.gp b{display:block;font-size:18px;line-height:1.2;overflow-wrap:anywhere}.gp small{color:var(--soft);font-size:14px}#gio>button{width:100%;margin-top:10px}
+:is(dialog,.scr) .go{background:light-dark(var(--k),var(--case));color:light-dark(#fff,var(--k));--sh:light-dark(#000,#8a6a00)}
+#join{width:min(100%,640px)}.jh{display:flex;align-items:center;gap:12px}.jh .av{width:72px;height:72px}.jh h2{overflow-wrap:anywhere}#join .db>label{display:block;margin:12px 0 4px}
+fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:800;padding:0;margin-bottom:8px}fieldset h3{font-size:20px;margin:16px 0 8px}
+.sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.sw button{padding:0;aspect-ratio:1;min-height:0;border-radius:50%;box-shadow:none!important;transform:none!important}.sw [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}.sw :disabled{opacity:.18}
+.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}.avs button{padding:0;min-height:0;background:none;border-radius:50%;box-shadow:none!important;transform:none!important}.avs .av{width:100%;height:auto}.avs [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:1px}
+.jf{position:sticky;bottom:0;background:var(--scr);border-top:2px solid var(--line);padding:12px 14px 16px;display:grid;gap:12px}
 .new{animation:pop .5s}@keyframes pop{0%{background:var(--case)}}
 </style>
 <nav><a href="#sfida">Sfida</a><a href="#dex">Dex</a><span id="shut"></span><a href="#mappa">Mappa</a><a href="#diario">Diario</a></nav>
 <dialog id="cam" aria-label="Fotocamera"><video id="vid" playsinline muted autoplay></video><div class="ret" aria-hidden="true"></div>
 <div class="ctop"><button id="cwho"></button><button id="cx">Chiudi</button></div><div class="cbot"><label id="czm" hidden>Zoom <input id="zm" type="range"></label><div><label class="btn" id="cgal">Galleria<input class="vh" type="file" accept="image/*" data-shoot=""></label><button id="snap" aria-label="Scatta"></button><button id="cflip">Gira</button></div></div></dialog>
-<dialog id="res" aria-label="Giudizio"></dialog>
+<dialog id="res" aria-label="Giudizio"></dialog><dialog id="join" aria-label="Profilo del giocatore"></dialog>
 <dialog id="sheet" aria-labelledby="sn"></dialog><dialog id="view" aria-label="Foto"></dialog><div id="toast" role="status" popover="manual"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -134,4 +142,4 @@ dialog{border:4px solid var(--k);padding:0;background:var(--scr);color:var(--ink
 <symbol id="t-leaf" viewBox="0 0 40 40"><path d="M34 5C12 5 4 16 9 29l-5 7 3 1 5-6C27 34 34 24 34 5z"/></symbol>
 <symbol id="t-roo" viewBox="0 0 40 40"><path d="M20 3c5 6 5 20 3 34h-6C15 23 15 9 20 3zM10 14c3 3 4 8 3 13-4-2-6-8-3-13zM30 14c3 5 1 11-3 13-1-5 0-10 3-13z"/></symbol>
 </defs></svg>
-<script src="app.js"></script></body></html>
+<script src="avatar.js"></script><script src="app.js"></script></body></html>

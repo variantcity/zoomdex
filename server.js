@@ -19,9 +19,33 @@ const corpo = req => new Promise((ok, no) => {
 });
 const testo = (s, n) => String(s ?? '').slice(0, n);
 
+// Due posti, a e b. Chi entra riceve il primo libero; un posto si può riprendere solo se il suo telefono non è collegato.
+const codiceOk = (s, d) => /^[a-z]{2,14}$/.test(s) ? s : d, altro = k => k === 'a' ? 'b' : 'a', dirette = new Set();
+const giocatori = () => Object.fromEntries(['a', 'b'].map(k => [k, posti[k] ? { n: posti[k].n, c: posti[k].c, v: posti[k].v, inlinea: [...dirette].some(d => d.dev === posti[k].dev) } : null]));
+const avvisa = () => { const m = `data: ${JSON.stringify({ seq, giocatori: giocatori() })}\n\n`; for (const d of dirette) d.res.write(m); };
+setInterval(() => { for (const d of dirette) d.res.write(': ok\n\n'); }, 20000).unref();
+
+function entra(b, res) {
+  const dev = testo(b.dev, 60), g = giocatori(); if (!dev) return json(res, 400, { errore: 'richiesta' });
+  let k = ['a', 'b'].find(k => posti[k]?.dev === dev);
+  if (!k && (b.posto === 'a' || b.posto === 'b') && (!posti[b.posto] || (b.riprendi && !g[b.posto].inlinea))) k = b.posto;
+  k ||= ['a', 'b'].find(k => !posti[k]);
+  if (!k) return json(res, 409, { errore: 'piena', giocatori: g });
+  const c = codiceOk(b.colore, 'rosso'); if (posti[altro(k)]?.c === c) return json(res, 409, { errore: 'colore', giocatori: g });
+  posti[k] = { dev, n: testo(b.nome, 24).trim() || 'Giocatore', c, v: codiceOk(b.animale, 'watussi') }; avvisa();
+  json(res, 200, { posto: k, giocatori: giocatori() });
+}
+function esci(b, res) { for (const k of ['a', 'b']) if (posti[k]?.dev === b.dev) { delete posti[k]; for (const [i, f] of foto) if (f.by === k) foto.delete(i); } avvisa(); json(res, 200, { ok: true }); }
+function diretta(b, req, res) {
+  const d = { dev: testo(b.dev, 60), res }; if (dirette.size > 20) return json(res, 429, { errore: 'troppe' });
+  res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', 'x-accel-buffering': 'no' });
+  dirette.add(d); res.on('close', () => { dirette.delete(d); avvisa(); }); avvisa();
+}
+
 function sincronizza(b, res) {
-  const by = b.by === 'b' ? 'b' : 'a', dev = testo(b.dev, 60), occupato = !!posti[by] && posti[by].dev !== dev;
-  if (!occupato) posti[by] = { dev, n: testo(b.nome, 24) };
+  const by = b.by === 'b' ? 'b' : 'a', dev = testo(b.dev, 60), prima = seq;
+  if (!posti[by]) posti[by] = { dev, n: testo(b.nome, 24) || 'Giocatore', c: codiceOk(b.colore, by === 'a' ? 'rosso' : 'blu'), v: codiceOk(b.animale, 'watussi') };
+  const occupato = posti[by].dev !== dev;
   if (!occupato) for (const f of Array.isArray(b.foto) ? b.foto.slice(0, 12) : []) {
     const id = testo(f.id, 40), old = foto.get(id); if (!id || (old && (old.by !== by || old.upd >= f.upd)) || (!old && foto.size >= 600)) continue;
     const mini = typeof f.mini === 'string' && f.mini.length < 160000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f.mini) ? f.mini : '';
@@ -29,8 +53,9 @@ function sincronizza(b, res) {
   }
   if (b.sup?.upd > (sup?.upd || 0)) sup = { txt: testo(b.sup.txt, 4000), goal: +b.sup.goal || 1, open: !!b.sup.open, upd: +b.sup.upd };
   for (const c of Array.isArray(b.cus) ? b.cus.slice(0, 40) : []) if (cus.length < 80 && !cus.some(x => x.id === c.id)) cus.push({ id: testo(c.id, 40), n: testo(c.n, 40), z: testo(c.z, 8) });
+  if (seq > prima) avvisa();
   const da = b.boot === boot ? +b.seq || 0 : 0, nuove = [...foto.values()].filter(f => f.seq > da && f.by !== by).sort((x, y) => x.seq - y.seq), out = nuove.slice(0, 20);
-  json(res, 200, { boot, seq: nuove.length > 20 ? out[19].seq : seq, altre: nuove.length > 20, occupato, nomi: { a: posti.a?.n, b: posti.b?.n }, foto: out, sup, cus });
+  json(res, 200, { boot, seq: nuove.length > 20 ? out[19].seq : seq, altre: nuove.length > 20, occupato, giocatori: giocatori(), foto: out, sup, cus });
 }
 
 http.createServer(async (req, res) => {
@@ -45,7 +70,10 @@ http.createServer(async (req, res) => {
       if (e.n >= 15) return json(res, 429, { errore: 'troppi-tentativi' });
       const b = await corpo(req);
       if (!uguale(testo(b.codice, 100).trim().toLowerCase(), CODICE.trim().toLowerCase())) { errori.set(ip, { n: e.n + 1, t: Date.now() }); if (errori.size > 5000) errori.clear(); return json(res, 401, { errore: 'codice' }); }
-      if (u === '/api/entra') return json(res, 200, { ok: true });
+      if (u === '/api/sala') return json(res, 200, { giocatori: giocatori(), mio: ['a', 'b'].find(k => posti[k]?.dev === b.dev) || '' });
+      if (u === '/api/entra') return entra(b, res);
+      if (u === '/api/esci') return esci(b, res);
+      if (u === '/api/diretta') return diretta(b, req, res);
       if (u === '/api/sync') return sincronizza(b, res);
       return json(res, 404, { errore: 'percorso' });
     }
