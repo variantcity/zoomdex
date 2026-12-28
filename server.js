@@ -1,13 +1,13 @@
 // ZoomDex: serve la pagina e sincronizza la sfida fra due telefoni. Il riconoscimento gira sul telefono.
 // Nessuna dipendenza. Variabili: CODICE (codice della partita), PORT.
-const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
+const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), zlib = require('node:zlib');
 const { CODICE = '', PORT = 3000, HOST } = process.env;
 const PUB = path.join(__dirname, 'public');
 const TIPI = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.wasm': 'application/wasm' };
 
 // La partita vive in memoria: se il server riparte cambia `boot` e i telefoni rimandano le proprie foto.
 const boot = crypto.randomUUID(), posti = {}, foto = new Map();
-let seq = 0, sup = null, cus = [];
+let seq = 0, sup = null, cus = [], fine = null;
 const errori = new Map();                                // tentativi di codice sbagliati per indirizzo
 
 const json = (res, code, o) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
@@ -17,12 +17,14 @@ const corpo = req => new Promise((ok, no) => {
   req.on('data', c => { n += c.length; if (n > 6e6) { no(new Error('troppo grande')); req.destroy(); } else p.push(c); });
   req.on('end', () => { try { ok(JSON.parse(Buffer.concat(p))); } catch (e) { no(e); } }); req.on('error', no);
 });
+// File compressi una volta sola e tenuti in memoria: sulla rete mobile il primo avvio pesa meno
+const zippati = new Map(), compresso = f => { const m = fs.statSync(f).mtimeMs, z = zippati.get(f); if (z?.m === m) return z.b; const b = zlib.gzipSync(fs.readFileSync(f), { level: 6 }); zippati.set(f, { m, b }); return b; };
 const testo = (s, n) => String(s ?? '').slice(0, n);
 
 // Due posti, a e b. Chi entra riceve il primo libero; un posto si può riprendere solo se il suo telefono non è collegato.
 const codiceOk = (s, d) => /^[a-z]{2,14}$/.test(s) ? s : d, altro = k => k === 'a' ? 'b' : 'a', dirette = new Set();
 let uscito = '';
-const giocatori = () => Object.fromEntries([['uscito', uscito], ...['a', 'b'].map(k => [k, posti[k] ? { id: crypto.createHash('sha256').update('posto' + posti[k].dev).digest('hex').slice(0, 12), n: posti[k].n, c: posti[k].c, v: posti[k].v, inlinea: [...dirette].some(d => d.dev === posti[k].dev) } : null])]);
+const giocatori = () => Object.fromEntries([['uscito', uscito], ['fine', fine], ...['a', 'b'].map(k => [k, posti[k] ? { id: crypto.createHash('sha256').update('posto' + posti[k].dev).digest('hex').slice(0, 12), n: posti[k].n, c: posti[k].c, v: posti[k].v, inlinea: [...dirette].some(d => d.dev === posti[k].dev) } : null])]);
 const svuota = k => { for (const [i, f] of foto) if (f.by === k) foto.delete(i); };  // le foto di chi lascia il posto non passano a chi arriva
 const avvisa = () => { const m = `data: ${JSON.stringify({ seq, giocatori: giocatori() })}\n\n`; for (const d of dirette) d.res.write(m); };
 setInterval(() => { for (const d of dirette) d.res.write(': ok\n\n'); }, 20000).unref();
@@ -57,6 +59,7 @@ function sincronizza(b, res) {
   }
   if (b.sup?.upd > (sup?.upd || 0)) sup = { txt: testo(b.sup.txt, 4000), goal: +b.sup.goal || 1, open: !!b.sup.open, upd: +b.sup.upd };
   for (const c of Array.isArray(b.cus) ? b.cus.slice(0, 40) : []) if (cus.length < 80 && !cus.some(x => x.id === c.id)) cus.push({ id: testo(c.id, 40), n: testo(c.n, 40), z: testo(c.z, 8) });
+  if (b.fine?.upd > (fine?.upd || 0)) { fine = { at: +b.fine.at || 0, upd: +b.fine.upd }; avvisa(); }
   if (seq > prima) avvisa();
   const da = b.boot === boot ? +b.seq || 0 : 0, nuove = [...foto.values()].filter(f => f.seq > da && f.by !== by).sort((x, y) => x.seq - y.seq), out = nuove.slice(0, 20);
   json(res, 200, { boot, seq: nuove.length > 20 ? out[19].seq : seq, altre: nuove.length > 20, occupato, giocatori: giocatori(), foto: out, sup, cus });
@@ -83,7 +86,8 @@ http.createServer(async (req, res) => {
     }
     const f = path.join(PUB, u === '/' ? 'index.html' : path.normalize(decodeURIComponent(u)));
     if (!f.startsWith(PUB + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { res.writeHead(404); return res.end('Non trovato'); }
-    res.writeHead(200, { 'content-type': TIPI[path.extname(f)] || 'application/octet-stream', 'cache-control': /\/vendor\/|\.bin\d$/.test(u) ? 'public, max-age=2592000' : 'no-cache', 'x-content-type-options': 'nosniff', 'permissions-policy': 'camera=(self), geolocation=(self)' });
-    fs.createReadStream(f).pipe(res);
+    const zip = /\.(html|js|mjs|json|svg|wasm|webmanifest)$/.test(f) && /\bgzip\b/.test(req.headers['accept-encoding'] || '') && compresso(f);
+    res.writeHead(200, { ...(zip ? { 'content-encoding': 'gzip', vary: 'accept-encoding' } : {}), 'content-type': TIPI[path.extname(f)] || 'application/octet-stream', 'cache-control': /\/vendor\/|\.bin\d$/.test(u) ? 'public, max-age=2592000' : 'no-cache', 'x-content-type-options': 'nosniff', 'permissions-policy': 'camera=(self), geolocation=(self)' });
+    if (zip) return res.end(zip); fs.createReadStream(f).pipe(res);
   } catch (e) { console.error(e.message); if (!res.headersSent) json(res, 500, { errore: 'server' }); }
 }).listen(+PORT, HOST, () => console.log('ZoomDex sulla porta ' + PORT + (CODICE ? '' : ', senza partita: manca CODICE')));
