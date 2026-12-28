@@ -1,0 +1,590 @@
+{
+ "catta": {
+  "titolo": "Ring-tailed lemur",
+  "url": "https://en.wikipedia.org/wiki/Ring-tailed_lemur",
+  "it": "Lemur catta",
+  "n": 41870
+ },
+ "macaco": {
+  "titolo": "Black lemur",
+  "url": "https://en.wikipedia.org/wiki/Black_lemur",
+  "it": "Eulemur macaco",
+  "n": 4033
+ },
+ "vari": {
+  "titolo": "Black-and-white ruffed lemur",
+  "url": "https://en.wikipedia.org/wiki/Black-and-white_ruffed_lemur",
+  "it": "Varecia variegata",
+  "n": 12361
+ },
+ "mongoz": {
+  "titolo": "Mongoose lemur",
+  "url": "https://en.wikipedia.org/wiki/Mongoose_lemur",
+  "it": "Eulemur mongoz",
+  "n": 3941
+ },
+ "rubri": {
+  "titolo": "Red-bellied lemur",
+  "url": "https://en.wikipedia.org/wiki/Red-bellied_lemur",
+  "it": "Eulemur rubriventer",
+  "n": 6050
+ },
+ "aldabra": {
+  "titolo": "Aldabra giant tortoise",
+  "url": "https://en.wikipedia.org/wiki/Aldabra_giant_tortoise",
+  "it": "Aldabrachelys gigantea",
+  "n": 9856
+ },
+ "flam": {
+  "titolo": "Greater flamingo",
+  "url": "https://en.wikipedia.org/wiki/Greater_flamingo",
+  "it": "Phoenicopterus roseus",
+  "n": 6466
+ },
+ "pell": {
+  "titolo": "Great white pelican",
+  "url": "https://en.wikipedia.org/wiki/Great_white_pelican",
+  "it": "Pelecanus onocrotalus",
+  "n": 17280
+ },
+ "watussi": {
+  "titolo": "Ankole-Watusi",
+  "url": "https://en.wikipedia.org/wiki/Ankole-Watusi",
+  "it": "Ankole-Watusi",
+  "n": 1819
+ },
+ "suri": {
+  "titolo": "Meerkat",
+  "url": "https://en.wikipedia.org/wiki/Meerkat",
+  "it": "Suricata suricatta",
+  "n": 26426
+ },
+ "prateria": {
+  "titolo": "Black-tailed prairie dog",
+  "url": "https://en.wikipedia.org/wiki/Black-tailed_prairie_dog",
+  "it": "Cynomys ludovicianus",
+  "n": 25344
+ },
+ "drom": {
+  "titolo": "Dromedary",
+  "url": "https://en.wikipedia.org/wiki/Dromedary",
+  "it": "Camelus dromedarius",
+  "n": 41141
+ },
+ "somalo": {
+  "titolo": "Somali wild ass",
+  "url": "https://en.wikipedia.org/wiki/Somali_wild_ass",
+  "it": "Equus africanus somaliensis",
+  "n": 5070
+ },
+ "renna": {
+  "titolo": "Reindeer",
+  "url": "https://en.wikipedia.org/wiki/Reindeer",
+  "it": "Rangifer tarandus",
+  "n": 88289
+ },
+ "capra": {
+  "titolo": "Goat",
+  "url": "https://en.wikipedia.org/wiki/Goat",
+  "it": "Capra hircus",
+  "n": 22109
+ },
+ "lama": {
+  "titolo": "Llama",
+  "url": "https://en.wikipedia.org/wiki/Llama",
+  "it": "Lama glama",
+  "n": 22954
+ },
+ "alpaca": {
+  "titolo": "Alpaca",
+  "url": "https://en.wikipedia.org/wiki/Alpaca",
+  "it": null,
+  "n": 26038
+ },
+ "pony": {
+  "titolo": "Pony",
+  "url": "https://en.wikipedia.org/wiki/Pony",
+  "it": "Pony",
+  "n": 8760
+ },
+ "moroseta": {
+  "titolo": "Silkie",
+  "url": "https://en.wikipedia.org/wiki/Silkie",
+  "it": null,
+  "n": 773
+ },
+ "coniglio": {
+  "titolo": "European rabbit",
+  "url": "https://en.wikipedia.org/wiki/European_rabbit",
+  "it": "Oryctolagus cuniculus",
+  "n": 52494
+ },
+ "cavia": {
+  "titolo": "Guinea pig",
+  "url": "https://en.wikipedia.org/wiki/Guinea_pig",
+  "it": "Cavia porcellus",
+  "n": 45696
+ },
+ "giraffa": {
+  "titolo": "Giraffe",
+  "url": "https://en.wikipedia.org/wiki/Giraffe",
+  "it": "Giraffa",
+  "n": 40363
+ },
+ "leone": {
+  "titolo": "Lion",
+  "url": "https://en.wikipedia.org/wiki/Lion",
+  "it": "Panthera leo",
+  "n": 51911
+ },
+ "ippo": {
+  "titolo": "Hippopotamus",
+  "url": "https://en.wikipedia.org/wiki/Hippopotamus",
+  "it": "Hippopotamus amphibius",
+  "n": 33295
+ },
+ "rino": {
+  "titolo": "White rhinoceros",
+  "url": "https://en.wikipedia.org/wiki/White_rhinoceros",
+  "it": "Ceratotherium simum",
+  "n": 22144
+ },
+ "zebra": {
+  "titolo": "Grant's zebra",
+  "url": "https://en.wikipedia.org/wiki/Grant%27s_zebra",
+  "it": "Equus quagga boehmi",
+  "n": 5831
+ },
+ "potamo": {
+  "titolo": "Red river hog",
+  "url": "https://en.wikipedia.org/wiki/Red_river_hog",
+  "it": "Potamochoerus porcus",
+  "n": 4469
+ },
+ "eland": {
+  "titolo": "Common eland",
+  "url": "https://en.wikipedia.org/wiki/Common_eland",
+  "it": "Tragelaphus oryx",
+  "n": 18712
+ },
+ "water": {
+  "titolo": "Waterbuck",
+  "url": "https://en.wikipedia.org/wiki/Waterbuck",
+  "it": "Kobus ellipsiprymnus",
+  "n": 21479
+ },
+ "impala": {
+  "titolo": "Impala",
+  "url": "https://en.wikipedia.org/wiki/Impala",
+  "it": "Aepyceros melampus",
+  "n": 20472
+ },
+ "blesbok": {
+  "titolo": "Blesbok",
+  "url": "https://en.wikipedia.org/wiki/Blesbok",
+  "it": null,
+  "n": 5061
+ },
+ "mohrr": {
+  "titolo": "Dama gazelle",
+  "url": "https://en.wikipedia.org/wiki/Dama_gazelle",
+  "it": "Nanger dama",
+  "n": 9567
+ },
+ "thomson": {
+  "titolo": "Thomson's gazelle",
+  "url": "https://en.wikipedia.org/wiki/Thomson%27s_gazelle",
+  "it": "Eudorcas thomsonii",
+  "n": 12715
+ },
+ "struzzo": {
+  "titolo": "Common ostrich",
+  "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+  "it": "Struthio camelus",
+  "n": 60224
+ },
+ "coronata": {
+  "titolo": "Grey crowned crane",
+  "url": "https://en.wikipedia.org/wiki/Grey_crowned_crane",
+  "it": "Balearica regulorum",
+  "n": 6190
+ },
+ "yak": {
+  "titolo": "Yak",
+  "url": "https://en.wikipedia.org/wiki/Yak",
+  "it": "Bos grunniens",
+  "n": 11476
+ },
+ "tigre": {
+  "titolo": "Siberian tiger",
+  "url": "https://en.wikipedia.org/wiki/Siberian_tiger",
+  "it": "Panthera tigris altaica",
+  "n": 40071
+ },
+ "siamango": {
+  "titolo": "Siamang",
+  "url": "https://en.wikipedia.org/wiki/Siamang",
+  "it": "Symphalangus syndactylus",
+  "n": 13984
+ },
+ "panda": {
+  "titolo": "Red panda",
+  "url": "https://en.wikipedia.org/wiki/Red_panda",
+  "it": "Ailurus fulgens",
+  "n": 30308
+ },
+ "muntjak": {
+  "titolo": "Reeves's muntjac",
+  "url": "https://en.wikipedia.org/wiki/Reeves%27s_muntjac",
+  "it": "Muntiacus reevesi",
+  "n": 5380
+ },
+ "istrice": {
+  "titolo": "Crested porcupine",
+  "url": "https://en.wikipedia.org/wiki/Crested_porcupine",
+  "it": "Hystrix cristata",
+  "n": 5434
+ },
+ "cammello": {
+  "titolo": "Bactrian camel",
+  "url": "https://en.wikipedia.org/wiki/Bactrian_camel",
+  "it": "Camelus bactrianus",
+  "n": 16654
+ },
+ "gru": {
+  "titolo": "Crane (bird)",
+  "url": "https://en.wikipedia.org/wiki/Crane_(bird)",
+  "it": "Gruidae",
+  "n": 17801
+ },
+ "pingu": {
+  "titolo": "African penguin",
+  "url": "https://en.wikipedia.org/wiki/African_penguin",
+  "it": "Spheniscus demersus",
+  "n": 23950
+ },
+ "lontra": {
+  "titolo": "Asian small-clawed otter",
+  "url": "https://en.wikipedia.org/wiki/Asian_small-clawed_otter",
+  "it": "Aonyx cinereus",
+  "n": 10329
+ },
+ "capi": {
+  "titolo": "Capybara",
+  "url": "https://en.wikipedia.org/wiki/Capybara",
+  "it": "Hydrochoerus hydrochaeris",
+  "n": 15527
+ },
+ "canguro": {
+  "titolo": "Red kangaroo",
+  "url": "https://en.wikipedia.org/wiki/Red_kangaroo",
+  "it": "Osphranter rufus",
+  "n": 12435
+ },
+ "wallaby": {
+  "titolo": "Parma wallaby",
+  "url": "https://en.wikipedia.org/wiki/Parma_wallaby",
+  "it": "Notamacropus parma",
+  "n": 4618
+ },
+ "emu": {
+  "titolo": "Emu",
+  "url": "https://en.wikipedia.org/wiki/Emu",
+  "it": "Dromaius novaehollandiae",
+  "n": 42923
+ },
+ "harris": {
+  "titolo": "Harris's hawk",
+  "url": "https://en.wikipedia.org/wiki/Harris%27s_hawk",
+  "it": "Parabuteo unicinctus",
+  "n": 13070
+ },
+ "steppe": {
+  "titolo": "Steppe eagle",
+  "url": "https://en.wikipedia.org/wiki/Steppe_eagle",
+  "it": "Aquila nipalensis",
+  "n": 103400
+ },
+ "pellegrino": {
+  "titolo": "Peregrine falcon",
+  "url": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+  "it": "Falco peregrinus",
+  "n": 45357
+ },
+ "cilena": {
+  "titolo": "Black-chested buzzard-eagle",
+  "url": "https://en.wikipedia.org/wiki/Black-chested_buzzard-eagle",
+  "it": "Geranoaetus melanoleucus",
+  "n": 12657
+ },
+ "nibbio": {
+  "titolo": "Black kite",
+  "url": "https://en.wikipedia.org/wiki/Black_kite",
+  "it": "Milvus migrans",
+  "n": 13913
+ },
+ "gufoeu": {
+  "titolo": "Eurasian eagle-owl",
+  "url": "https://en.wikipedia.org/wiki/Eurasian_eagle-owl",
+  "it": "Bubo bubo",
+  "n": 80856
+ },
+ "gufosi": {
+  "titolo": "Eurasian eagle-owl",
+  "url": "https://en.wikipedia.org/wiki/Eurasian_eagle-owl",
+  "it": "Bubo bubo",
+  "n": 80856
+ },
+ "gufobe": {
+  "titolo": "Indian eagle-owl",
+  "url": "https://en.wikipedia.org/wiki/Indian_eagle-owl",
+  "it": "Bubo bengalensis",
+  "n": 5812
+ },
+ "gufoaf": {
+  "titolo": "Spotted eagle-owl",
+  "url": "https://en.wikipedia.org/wiki/Spotted_eagle-owl",
+  "it": "Bubo africanus",
+  "n": 7220
+ },
+ "marezzato": {
+  "titolo": "Mottled wood owl",
+  "url": "https://en.wikipedia.org/wiki/Mottled_wood_owl",
+  "it": null,
+  "n": 2949
+ },
+ "malesia": {
+  "titolo": "Brown wood owl",
+  "url": "https://en.wikipedia.org/wiki/Brown_wood_owl",
+  "it": "Strix leptogrammica",
+  "n": 2878
+ },
+ "lappone": {
+  "titolo": "Great grey owl",
+  "url": "https://en.wikipedia.org/wiki/Great_grey_owl",
+  "it": "Strix nebulosa",
+  "n": 14573
+ },
+ "barba": {
+  "titolo": "Barn owl",
+  "url": "https://en.wikipedia.org/wiki/Barn_owl",
+  "it": null,
+  "n": 1012
+ },
+ "ruppell": {
+  "titolo": "Rüppell's vulture",
+  "url": "https://en.wikipedia.org/wiki/R%C3%BCppell%27s_vulture",
+  "it": "Gyps rueppelli",
+  "n": 8430
+ },
+ "cappuccino": {
+  "titolo": "Hooded vulture",
+  "url": "https://en.wikipedia.org/wiki/Hooded_vulture",
+  "it": "Necrosyrtes monachus",
+  "n": 10570
+ },
+ "testabianca": {
+  "titolo": "White-headed vulture",
+  "url": "https://en.wikipedia.org/wiki/White-headed_vulture",
+  "it": "Trigonoceps occipitalis",
+  "n": 6995
+ },
+ "seriema": {
+  "titolo": "Red-legged seriema",
+  "url": "https://en.wikipedia.org/wiki/Red-legged_seriema",
+  "it": "Cariama cristata",
+  "n": 8165
+ },
+ "cicogna": {
+  "titolo": "White stork",
+  "url": "https://en.wikipedia.org/wiki/White_stork",
+  "it": "Ciconia ciconia",
+  "n": 46158
+ },
+ "farfalla": {
+  "titolo": "Butterfly",
+  "url": "https://en.wikipedia.org/wiki/Butterfly",
+  "it": "Farfalla",
+  "n": 36260
+ },
+ "bradipo": {
+  "titolo": "Linnaeus's two-toed sloth",
+  "url": "https://en.wikipedia.org/wiki/Linnaeus%27s_two-toed_sloth",
+  "it": "Choloepus didactylus",
+  "n": 4118
+ },
+ "camale": {
+  "titolo": "Panther chameleon",
+  "url": "https://en.wikipedia.org/wiki/Panther_chameleon",
+  "it": "Furcifer pardalis",
+  "n": 6365
+ },
+ "stecco": {
+  "titolo": "Phasmatodea",
+  "url": "https://en.wikipedia.org/wiki/Phasmatodea",
+  "it": "Phasmatodea",
+  "n": 27365
+ },
+ "foglia": {
+  "titolo": "Phylliidae",
+  "url": "https://en.wikipedia.org/wiki/Phylliidae",
+  "it": "Phylliidae",
+  "n": 22060
+ },
+ "iguana": {
+  "titolo": "Green iguana",
+  "url": "https://en.wikipedia.org/wiki/Green_iguana",
+  "it": "Iguana iguana",
+  "n": 24354
+ },
+ "varano": {
+  "titolo": "Monitor lizard",
+  "url": "https://en.wikipedia.org/wiki/Monitor_lizard",
+  "it": "Varanus",
+  "n": 20253
+ },
+ "tegu": {
+  "titolo": "Argentine black and white tegu",
+  "url": "https://en.wikipedia.org/wiki/Argentine_black_and_white_tegu",
+  "it": "Salvator merianae",
+  "n": 22087
+ },
+ "pitone": {
+  "titolo": "Ball python",
+  "url": "https://en.wikipedia.org/wiki/Ball_python",
+  "it": "Python regius",
+  "n": 9203
+ },
+ "boa": {
+  "titolo": "Boa constrictor",
+  "url": "https://en.wikipedia.org/wiki/Boa_constrictor",
+  "it": "Boa constrictor",
+  "n": 14603
+ },
+ "sulcata": {
+  "titolo": "African spurred tortoise",
+  "url": "https://en.wikipedia.org/wiki/African_spurred_tortoise",
+  "it": "Centrochelys sulcata",
+  "n": 12061
+ },
+ "zebra2": {
+  "titolo": "Plains zebra",
+  "url": "https://en.wikipedia.org/wiki/Plains_zebra",
+  "it": "Equus quagga",
+  "n": 22359
+ },
+ "somalo2": {
+  "titolo": "African wild ass",
+  "url": "https://en.wikipedia.org/wiki/African_wild_ass",
+  "it": "Equus africanus",
+  "n": 9341
+ },
+ "boa2": {
+  "titolo": "Sanzinia",
+  "url": "https://en.wikipedia.org/wiki/Sanzinia",
+  "it": "Sanzinia",
+  "n": 1139
+ },
+ "pitone2": {
+  "titolo": "Pythonidae",
+  "url": "https://en.wikipedia.org/wiki/Pythonidae",
+  "it": "Pythonidae",
+  "n": 13903
+ },
+ "varano2": {
+  "titolo": "Nile monitor",
+  "url": "https://en.wikipedia.org/wiki/Nile_monitor",
+  "it": "Varanus niloticus",
+  "n": 10140
+ },
+ "gru2": {
+  "titolo": "Red-crowned crane",
+  "url": "https://en.wikipedia.org/wiki/Red-crowned_crane",
+  "it": "Grus japonensis",
+  "n": 23915
+ },
+ "mohrr2": {
+  "titolo": "Dama gazelle",
+  "url": "https://en.wikipedia.org/wiki/Dama_gazelle",
+  "it": "Nanger dama",
+  "n": 9567
+ },
+ "coniglio2": {
+  "titolo": "Domestic rabbit",
+  "url": "https://en.wikipedia.org/wiki/Domestic_rabbit",
+  "it": "Oryctolagus cuniculus domesticus",
+  "n": 27976
+ },
+ "cavia2": {
+  "titolo": "Guinea pig",
+  "url": "https://en.wikipedia.org/wiki/Guinea_pig",
+  "it": "Cavia porcellus",
+  "n": 45696
+ },
+ "pony2": {
+  "titolo": "Shetland pony",
+  "url": "https://en.wikipedia.org/wiki/Shetland_pony",
+  "it": "Shetland (cavallo)",
+  "n": 4634
+ },
+ "moroseta2": {
+  "titolo": "Chicken",
+  "url": "https://en.wikipedia.org/wiki/Chicken",
+  "it": "Gallus gallus domesticus",
+  "n": 20418
+ },
+ "watussi2": {
+  "titolo": "Cattle",
+  "url": "https://en.wikipedia.org/wiki/Cattle",
+  "it": "Bos taurus",
+  "n": 28084
+ },
+ "camale2": {
+  "titolo": "Chameleon",
+  "url": "https://en.wikipedia.org/wiki/Chameleon",
+  "it": "Chamaeleonidae",
+  "n": 26955
+ },
+ "bradipo2": {
+  "titolo": "Sloth",
+  "url": "https://en.wikipedia.org/wiki/Sloth",
+  "it": "Folivora",
+  "n": 20375
+ },
+ "stecco2": {
+  "titolo": "Extatosoma tiaratum",
+  "url": "https://en.wikipedia.org/wiki/Extatosoma_tiaratum",
+  "it": "Extatosoma tiaratum",
+  "n": 6673
+ },
+ "foglia2": {
+  "titolo": "Phyllium",
+  "url": "https://en.wikipedia.org/wiki/Phyllium",
+  "it": "Phyllium",
+  "n": 29243
+ },
+ "farfalla2": {
+  "titolo": "Morpho peleides",
+  "url": "https://en.wikipedia.org/wiki/Morpho_peleides",
+  "it": null,
+  "n": 6177
+ },
+ "barba2": {
+  "titolo": "Western barn owl",
+  "url": "https://en.wikipedia.org/wiki/Western_barn_owl",
+  "it": "Tyto alba",
+  "n": 26691
+ },
+ "yak2": {
+  "titolo": "Wild yak",
+  "url": "https://en.wikipedia.org/wiki/Wild_yak",
+  "it": "Bos mutus",
+  "n": 7376
+ },
+ "somalo3": {
+  "titolo": "Donkey",
+  "url": "https://en.wikipedia.org/wiki/Donkey",
+  "it": "Equus africanus asinus",
+  "n": 23581
+ }
+}
