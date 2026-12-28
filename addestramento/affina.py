@@ -2,6 +2,7 @@
 Il ramo originale resta, perché serve a valutare posa, grandezza e "è un animale vero?". Uscite ONNX: e (vettore), s (specie)."""
 import base64, hashlib, json, os, sys, time, urllib.request, copy
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np, torch, open_clip
 from torch import nn
@@ -10,6 +11,7 @@ QUI = Path(__file__).parent; DATI = Path(os.environ.get("DATI", QUI / "dati")); 
 NB = int(os.environ.get("BLOCCHI", 4)); EP = int(os.environ.get("EPOCHE", 8)); VISTE = int(os.environ.get("VISTE", 3)); torch.set_num_threads(os.cpu_count() or 4); torch.manual_seed(0); rng = np.random.default_rng(0)
 PT = Path(os.environ.get("PT", QUI / "tinyclip.pt")); URL = "https://github.com/wkcn/TinyCLIP-model-zoo/releases/download/checkpoints/TinyCLIP-ViT-40M-32-Text-19M-LAION400M.pt"
 if not PT.exists(): urllib.request.urlretrieve(URL, PT)
+POOL = ThreadPoolExecutor(os.cpu_count() or 4)
 MEDIA = torch.tensor([.48145466, .4578275, .40821073])[:, None, None]; DEV = torch.tensor([.26862954, .26130258, .27577711])[:, None, None]
 
 M = open_clip.CLIP(512, open_clip.CLIPVisionCfg(layers=12, width=512, patch_size=32, image_size=224), open_clip.CLIPTextCfg(context_length=77, vocab_size=49408, width=512, heads=8, layers=6))
@@ -22,7 +24,7 @@ foto = [v for s in ids for v in ind.get(s, [])]; y = torch.tensor([ids.index(v["
 g = np.array([int(hashlib.md5(v["chi"].encode()).hexdigest(), 16) % 10 for v in foto]); TR, VA, TE = np.where(g < 7)[0], np.where(g == 7)[0], np.where(g > 7)[0]
 W0 = torch.tensor(np.frombuffer(base64.b64decode(testa.get("W0", testa["W"])), "<f4").reshape(-1, 512).copy())
 
-def prepara(im, modo):
+def prepara(im, modo, rng=rng):
     w, h = im.size; q = min(w, h)
     if modo == "centro": a = ((w - q) // 2, (h - q) // 2, (w + q) // 2, (h + q) // 2)
     elif modo == "intera": a = (0, 0, w, h)
@@ -38,8 +40,9 @@ def tronco(idx, modo):
     """Uscita dei blocchi fermi, a 16 bit: si calcola una volta sola."""
     out = torch.empty(len(idx), 50, 512, dtype=torch.float16)
     with torch.inference_mode():
+        semi = rng.integers(1 << 40, size=len(idx)); uno = lambda a: prepara(Image.open(DATI / f"{foto[a[0]]['id']}.jpg").convert("RGB"), modo, np.random.default_rng(a[1]))
         for i in range(0, len(idx), 64):
-            x = V._embeds(torch.stack([prepara(Image.open(DATI / f"{foto[k]['id']}.jpg").convert("RGB"), modo) for k in idx[i:i + 64]]))
+            x = V._embeds(torch.stack(list(POOL.map(uno, zip(idx[i:i + 64], semi[i:i + 64])))))
             for b in V.transformer.resblocks[:12 - NB]: x = b(x)
             out[i:i + 64] = x.half()
     return out
@@ -62,10 +65,11 @@ def logit(R, viste):
     with torch.inference_mode(): return sum(torch.cat([R(v[i:i + 256].float()) for i in range(0, len(v), 256)]).log_softmax(1) for v in viste) / len(viste)
 
 if __name__ == "__main__":
+    if testa.get("affinato"): print("Riparto dai vettori di testo; il confronto con il modello attuale vale solo per la testa.")
     t0 = time.time(); print(len(foto), "foto;", len(TR), "allenamento,", len(VA), "validazione,", len(TE), "prova", flush=True)
     va = [tronco(VA, m) for m in ("centro", "intera")]; te = [tronco(TE, m) for m in ("centro", "intera")]; tr = [tronco(TR, m) for m in ["centro", "intera"] + ["caso"] * VISTE]; print("tronco pronto", round(time.time() - t0), "s", flush=True)
     R = Ramo(); print(f"RIS senza affinamento (solo testo): {valuta(logit(R, te), TE):.3f}")
-    oggi = np.frombuffer(base64.b64decode(testa["W"]), "<f4").reshape(-1, 512).copy(); R0 = Ramo(); R0.W.data = torch.tensor(oggi); print(f"RIS modello attuale: top1 {valuta(logit(R0, te), TE):.3f} top3 {valuta(logit(R0, te), TE, 3):.3f} (parte di queste foto le ha già viste)", flush=True)
+    oggi = np.frombuffer(base64.b64decode(testa["W"]), "<f4").reshape(-1, 512).copy(); R0 = Ramo(); R0.W.data = torch.tensor(oggi); prima = valuta(logit(R0, te), TE); print(f"RIS modello attuale: top1 {prima:.3f} top3 {valuta(logit(R0, te), TE, 3):.3f} (parte di queste foto le ha già viste)", flush=True)
     n = np.bincount(y[TR], minlength=C); peso = 1 / np.maximum(n, 1) ** .5; peso = torch.tensor(peso / peso[n > 0].mean(), dtype=torch.float32)
     dec, altri = [p for k, p in R.named_parameters() if k.startswith(("b.", "ln")) or k == "proj"], [R.W, R.q, R.sc]; BS = int(os.environ.get("LOTTO", 128)); passi = EP * (len(TR) // BS)
     o = torch.optim.AdamW([dict(params=dec, lr=6e-5, weight_decay=.05), dict(params=altri, lr=2e-3, weight_decay=0)]); pianta = torch.optim.lr_scheduler.OneCycleLR(o, [6e-5, 2e-3], total_steps=passi + 1, pct_start=.1)
@@ -103,7 +107,8 @@ if __name__ == "__main__":
         im = Image.open(DATI / f"{foto[k]['id']}.jpg").convert("RGB"); s = torch.tensor(ses.run(["s"], {"x": torch.stack([prepara(im, m) for m in ("centro", "intera")]).numpy()})[0]); Q.append(s.log_softmax(1).mean(0))
     accq = valuta(torch.stack(Q), TE); print(f"RIS compresso a 8 bit, come sul telefono: top1 {accq:.3f} top3 {valuta(torch.stack(Q), TE, 3):.3f}  {os.path.getsize('q.onnx') / 1e6:.0f} MB")
     if os.environ.get("GITHUB_STEP_SUMMARY"): open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(f"### Affinamento\n{len(foto)} foto. Su {len(TE)} foto di fotografi mai visti: **{accq:.1%}** al primo colpo, {valuta(torch.stack(Q), TE, 3):.1%} nei primi tre.\n")
-    if os.environ.get("SALVA", "1") == "1":
+    if accq <= prima + .01: print("Nessun miglioramento netto: tengo il modello attuale.")
+    elif os.environ.get("SALVA", "1") == "1":
         d = Path("q.onnx").read_bytes()
         for f in MODELLO.glob("occhio.bin*"): f.unlink()
         parti = [d[i:i + 16_000_000] for i in range(0, len(d), 16_000_000)]; ver = hashlib.md5(d).hexdigest()[:8]
