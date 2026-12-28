@@ -52,7 +52,7 @@ function sincronizza(b, res) {
   const occupato = posti[by].dev !== dev;
   if (!occupato) for (const f of Array.isArray(b.foto) ? b.foto.slice(0, 12) : []) {
     const id = testo(f.id, 40), old = foto.get(id); if (!id || (old && (old.by !== by || old.upd >= f.upd)) || (!old && foto.size >= 600)) continue;
-    const mini = typeof f.mini === 'string' && f.mini.length < 160000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f.mini) ? f.mini : '';
+    const mini = typeof f.mini === 'string' && f.mini.length < 300000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f.mini) ? f.mini : '';
     foto.set(id, { id, by, seq: ++seq, upd: +f.upd || 0, del: !!f.del, sp: testo(f.sp, 40), ind: testo(f.ind, 40), name: testo(f.name, 30), note: testo(f.note, 400), at: +f.at || 0, x: f.x == null ? null : +f.x, y: f.y == null ? null : +f.y, loc: testo(f.loc, 8), j: f.j || null, mini: f.del ? '' : mini });
   }
   if (b.sup?.upd > (sup?.upd || 0)) sup = { txt: testo(b.sup.txt, 4000), goal: +b.sup.goal || 1, open: !!b.sup.open, upd: +b.sup.upd };

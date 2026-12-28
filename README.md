@@ -43,6 +43,8 @@ Foto intere e giudizio restano sul telefono. Una miniatura passa dal server, che
 - `server.js`: pagina e sincronizzazione fra i telefoni.
 - `public/app.js`: gioco, elenco animali, mappa.
 - `public/avatar.js`: ritratti degli animali.
+- `public/curiosita.js`: longevità, peso e curiosità, verificate su Wikipedia.
+- `public/poster.js`: poster e statistiche in PDF.
 - `public/occhio.js`: riconoscimento e punteggi.
 - `public/modello/`: modello visivo in tre parti e vettori delle specie.
 - `addestramento/`: script di addestramento.
@@ -51,4 +53,5 @@ Foto intere e giudizio restano sul telefono. Una miniatura passa dal server, che
 
 - Modello [TinyCLIP](https://github.com/wkcn/TinyCLIP) ViT-40M/32 (MIT), convertito in ONNX a 8 bit.
 - [onnxruntime-web](https://github.com/microsoft/onnxruntime) (MIT).
+- Curiosità riscritte a partire dalle voci di Wikipedia in inglese, con link in ogni scheda.
 - Contorno della mappa: dati © OpenStreetMap contributors (ODbL).

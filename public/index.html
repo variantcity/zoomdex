@@ -33,25 +33,29 @@ header{padding:12px 0 10px}header .in{display:flex;justify-content:space-between
 
 <main><p id="eye" role="status" hidden></p>
 <style>
-.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:14px 16px 0}.pl strong{display:flex;align-items:center;gap:8px;font-size:17px;line-height:1.1;overflow-wrap:anywhere;min-height:52px}.pl.b strong{flex-direction:row-reverse}.pl .av{width:52px;height:52px}.su{animation:su .7s}@keyframes su{30%{transform:scale(1.12)}}.pl b{display:block;font:800 clamp(38px,11.5vw,76px)/.9 var(--h)}.pl small{font-size:14px;color:var(--soft)}.pl b{color:var(--a)}.pl.b{text-align:right}.pl.b b{color:var(--b)}
-#ox{grid-column:1/-1;display:block;width:100%;max-width:400px;margin:0 auto}#ox rect{transition:y .9s,height .9s}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:14px 16px 0}.pl strong{display:flex;align-items:center;gap:8px;font-size:17px;line-height:1.1;overflow-wrap:anywhere;min-height:52px}.pl.b strong{flex-direction:row-reverse}.pl .av{width:52px;height:52px}.su{animation:su .7s}@keyframes su{30%{transform:scale(1.12)}}.pl b{display:block;font:800 clamp(38px,11.5vw,76px)/.9 var(--h)}.pl small{font-size:14px;color:var(--soft)}.pl b.lungo{font-size:clamp(32px,9.2vw,64px)}.pl b{color:var(--a)}.pl.b{text-align:right}.pl.b b{color:var(--b)}
+#ox{grid-column:1/-1;display:block;width:100%;max-width:400px;margin:0 auto}.vs{position:relative}
+.volo{position:absolute;top:58%;font:800 34px/1 var(--h);padding:5px 10px 3px;border-radius:6px;color:#fff;pointer-events:none;animation:volo 1.8s cubic-bezier(.2,.8,.3,1) both}.volo.a{left:14px;background:var(--ma)}.volo.b{right:14px;background:var(--mb)}@keyframes volo{0%{transform:translateY(60px) scale(.5);opacity:0}18%{transform:none;opacity:1}65%{transform:none;opacity:1}100%{transform:translateY(-150px) scale(.8);opacity:0}}
+.goc{position:absolute;top:34%;width:12px;height:12px;border-radius:50%;pointer-events:none;opacity:0;animation:goc .8s ease-in both}.goc.a{left:21%;background:var(--ma)}.goc.b{right:21%;background:var(--mb)}@keyframes goc{0%{transform:translate(var(--d),-70px);opacity:0}25%{opacity:1}100%{transform:translate(0,70px);opacity:0}}
 .turn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}.turn [aria-pressed=true]{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}.turn .a[aria-pressed=true]{background:var(--fa);--sh:var(--ma)}.turn .b[aria-pressed=true]{background:var(--fb);--sh:var(--mb)}
 .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;margin:16px 0 20px}.row>*{padding-inline:8px}
 .body{padding:16px}.body h2+*{margin-top:8px}#wait:not(:empty){margin-bottom:20px}
 .rules{display:grid;gap:8px}.rules div{display:grid;grid-template-columns:6.4em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:600}.bar{height:12px;background:var(--line)}.bar i{display:block;height:100%;background:var(--ink)}.rules span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#comp{margin-top:16px}.park{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-bottom:14px}.park>b{font:800 64px/.9 var(--h)}.park .bar{display:block;margin-top:8px}
+.hab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 3em;gap:12px;align-items:center;width:100%;text-align:left;font-weight:400;background:none;box-shadow:none!important;transform:none!important;color:inherit;padding:4px 0;border-radius:0;border-top:1px solid var(--line)}.hab .bar i{background:var(--z)}.hab b{text-align:right;font-variant-numeric:tabular-nums}
 .duel{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:12px;align-items:center;width:100%;padding:8px 0;border-radius:0;background:none;box-shadow:none!important;transform:none!important;color:inherit;font-weight:400;border-bottom:2px solid var(--line)}.duel:last-child{border:0}.duel img,.duel .no{width:56px;height:56px;object-fit:cover;background:var(--line);display:block}.duel .m b{font:800 22px/1 var(--h);display:block}.duel .m>span{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}.duel .w{font-weight:800}.duel .w:first-child{color:var(--a)}.duel .w:last-child{color:var(--b)}
 </style>
 <section id="v-sfida"><div class="scr vs"><div class="pl"><strong id="na"></strong><b id="pa">0</b><small id="ca"></small></div><div class="pl b"><strong id="nb"></strong><b id="pb">0</b><small id="cb"></small></div>
 <svg id="ox" viewBox="0 0 360 222" role="img" aria-label="Bue watussi: ogni corno si riempie con i punti di un giocatore">
 <defs><path id="h" d="M150 156C70 172 6 104 58 8C62 82 104 112 164 114Z"/><clipPath id="hc"><use href="#h"/><use href="#h" transform="matrix(-1 0 0 1 360 0)"/></clipPath></defs>
-<g fill="#fff" stroke="#23241f" stroke-width="5" stroke-linejoin="round"><use href="#h"/><use href="#h" transform="matrix(-1 0 0 1 360 0)"/></g>
+<g stroke="#23241f" stroke-width="5" stroke-linejoin="round"><use href="#h" style="fill:var(--fa)"/><use href="#h" transform="matrix(-1 0 0 1 360 0)" style="fill:var(--fb)"/></g>
 <g clip-path="url(#hc)"><rect id="fa" x="0" y="170" width="180" height="0" style="fill:var(--ma)"/><rect id="fb" x="180" y="170" width="180" height="0" style="fill:var(--mb)"/></g>
 <path d="M128 158C96 146 74 156 62 176c24 16 50 14 70 2zM232 158c32-12 54-2 66 18-24 16-50 14-70 2z" fill="#6f2a1c"/>
 <path d="M126 134c16-22 92-22 108 0 8 30-4 62-10 116h-88c-6-54-18-86-10-116z" fill="#a4452b"/>
 <path d="M180 118c26 0 46 6 54 16 8 30-4 62-10 116h-44z" fill="#8a3522"/>
 <path d="M150 122c12-14 48-14 60 0-6 22-18 32-30 38-12-6-24-16-30-38z" fill="#5a1f17"/>
 <path d="M138 206c10-14 74-14 84 0l2 24h-88z" fill="#f2c3ad"/><ellipse cx="162" cy="214" rx="6" ry="4" fill="#5a1f17"/><ellipse cx="198" cy="214" rx="6" ry="4" fill="#5a1f17"/>
-<circle cx="146" cy="178" r="9" fill="#2b1024"/><circle cx="214" cy="178" r="9" fill="#2b1024"/><circle cx="149" cy="175" r="3" fill="#fff"/><circle cx="217" cy="175" r="3" fill="#fff"/></svg></div><div class="turn" id="turn"></div><div class="row" id="acts"></div><div id="wait"></div><div class="scr body" id="duels"></div></section>
+<circle cx="146" cy="178" r="9" fill="#2b1024"/><circle cx="214" cy="178" r="9" fill="#2b1024"/><circle cx="149" cy="175" r="3" fill="#fff"/><circle cx="217" cy="175" r="3" fill="#fff"/></svg></div><div class="turn" id="turn"></div><div class="row" id="acts"></div><div id="wait"></div><div class="scr body" id="duels"></div><div class="scr body" id="comp"></div></section>
 <style>
 .dexg{display:grid;gap:14px}@media(min-width:760px){.dexg{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
 .vis{position:sticky;top:0;z-index:3;background:var(--case);padding-block:2px 12px}
@@ -84,13 +88,13 @@ header{padding:12px 0 10px}header .in{display:flex;justify-content:space-between
 .panel{padding:18px 16px;border-bottom:3px solid var(--k)}.panel h2{margin-bottom:6px}.panel label:not(.btn){display:block;font-weight:800;margin:10px 0 4px}
 .panel:last-child{border:0}
 #letter{background:var(--case);color:var(--k);white-space:pre-wrap;font-size:20px;line-height:1.4;padding:20px;margin-top:12px;overflow-wrap:anywhere}
-#cv{width:100%;margin-top:12px}.chk{display:flex!important;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--k)}
+.chk{display:flex!important;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--k)}
 </style>
 <section id="v-diario" hidden><div class="scr">
 <div class="panel"><h2>Giocatori</h2><div id="gio"></div></div>
 <div class="panel"><h2>Sorpresa finale</h2><div id="supshow"></div>
 <details id="supset"><summary class="soft">Prepara la sorpresa</summary><label for="suptxt">Messaggio segreto</label><textarea id="suptxt" rows="4" placeholder="Si apre solo al traguardo"></textarea><label for="supgoal">Animali da trovare per aprirlo</label><input id="supgoal" type="number" inputmode="numeric" min="1" max="78" value="20"><p><button class="go" id="supok">Sigilla il messaggio</button></p></details></div>
-<div class="panel"><h2>Poster della giornata</h2><p>Tutte le foto in un'unica immagine, con i nomi.</p><button class="go" id="mk">Crea il poster</button><canvas id="cv" hidden></canvas><p><button id="dl" class="ghost" hidden>Scarica il poster</button></p></div>
+<div class="panel"><h2>Poster e statistiche</h2><p>Un PDF di 4 pagine da stampare a fine giro: poster con le foto migliori, numeri della sfida, mappa e classifica specie per specie.</p><button class="go" id="mk">Crea il PDF</button><div id="pfin" hidden><img id="pimg" alt="Anteprima del poster"><button id="dl">Scarica il PDF</button></div></div>
 <div class="panel"><h2>Manca un animale?</h2><label for="cn">Nome</label><input id="cn" maxlength="40"><label for="cz">Zona</label><select id="cz"></select><p><button class="go" id="cadd">Aggiungi al ZoomDex</button></p></div>
 <div class="panel"><h2>Impostazioni</h2><label class="chk"><input type="checkbox" id="oasi"> Abbiamo il biglietto per l'Oasi delle Farfalle</label><p class="soft">Si paga a parte. Se non lo avete, togli la spunta e i suoi animali non contano.</p><p id="stat" class="soft" role="status"></p><button id="zero">Ricomincia da zero</button><p class="soft">Elimina le foto scattate con questo telefono. Utile dopo le prove, prima della gita.</p></div>
 </div></section>
@@ -121,6 +125,11 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:800;padding:0;mar
 .sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.sw button{padding:0;aspect-ratio:1;min-height:0;border-radius:50%;box-shadow:none!important;transform:none!important}.sw [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}.sw :disabled{opacity:.18}
 .avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}.avs button{padding:0;min-height:0;background:none;border-radius:50%;box-shadow:none!important;transform:none!important}.avs .av{width:100%;height:auto}.avs [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:1px}
 .jf{position:sticky;bottom:0;background:var(--scr);border-top:2px solid var(--line);padding:12px 14px 16px;display:grid;gap:12px}
+.cur{background:var(--case);color:var(--k);margin:16px 0;padding:14px 16px 16px;border-radius:4px}.cur h3{margin-bottom:8px}.cur dl{margin:0 0 10px}.cur dt{font-size:15px}.cur dd{margin:0 0 6px;font-weight:800;font-size:18px;line-height:1.25}.cur ul{margin:0;padding-left:1.1em}.cur li{margin-bottom:6px}.cur a{color:inherit;font-size:14px}
+.via .bar i{animation:cresce .6s ease-out both}.via .rules div:nth-child(2) i{animation-delay:.15s}.via .rules div:nth-child(3) i{animation-delay:.3s}.via .rules div:nth-child(4) i{animation-delay:.45s}@keyframes cresce{from{width:0}}
+.via .cur.apre{animation:apre .5s .9s both}@keyframes apre{from{transform:scaleY(.2);transform-origin:top;opacity:0}to{transform-origin:top}}
+.cor{position:absolute;bottom:20%;width:10px;height:16px;animation:cor 1.4s cubic-bezier(.2,.7,.4,1) both}@keyframes cor{to{transform:translate(var(--x),var(--y)) rotate(var(--g));opacity:0}}.shot{overflow:hidden}
+#pimg{display:block;width:100%;max-width:340px;margin:16px 0;border:4px solid var(--k)}
 .new{animation:pop .5s}@keyframes pop{0%{background:var(--case)}}
 </style>
 <nav><a href="#sfida">Sfida</a><a href="#dex">Dex</a><span id="shut"></span><a href="#mappa">Mappa</a><a href="#diario">Diario</a></nav>
@@ -142,4 +151,4 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:800;padding:0;mar
 <symbol id="t-leaf" viewBox="0 0 40 40"><path d="M34 5C12 5 4 16 9 29l-5 7 3 1 5-6C27 34 34 24 34 5z"/></symbol>
 <symbol id="t-roo" viewBox="0 0 40 40"><path d="M20 3c5 6 5 20 3 34h-6C15 23 15 9 20 3zM10 14c3 3 4 8 3 13-4-2-6-8-3-13zM30 14c3 5 1 11-3 13-1-5 0-10 3-13z"/></symbol>
 </defs></svg>
-<script src="avatar.js"></script><script src="app.js"></script></body></html>
+<script src="avatar.js"></script><script src="curiosita.js"></script><script src="poster.js"></script><script src="app.js"></script></body></html>
