@@ -3,7 +3,7 @@
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), zlib = require('node:zlib');
 const { CODICE = '', PORT = 3000, HOST } = process.env;
 const PUB = path.join(__dirname, 'public');
-const TIPI = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.wasm': 'application/wasm' };
+const TIPI = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.wasm': 'application/wasm', '.woff2': 'font/woff2' };
 
 // La partita vive in memoria: se il server riparte cambia `boot` e i telefoni rimandano le proprie foto.
 const boot = crypto.randomUUID(), posti = {}, foto = new Map();
@@ -41,7 +41,7 @@ function entra(b, res) {
   posti[k] = { dev, n: testo(b.nome, 24).trim() || 'Giocatore', c, v: codiceOk(b.animale, 'watussi') }; avvisa();
   json(res, 200, { posto: k, giocatori: giocatori() });
 }
-function esci(b, res) { for (const k of ['a', 'b']) if (posti[k]?.dev === b.dev) { delete posti[k]; svuota(k); uscito = k; } avvisa(); json(res, 200, { ok: true }); }
+function esci(b, res) { for (const k of ['a', 'b']) if (posti[k]?.dev === b.dev) { delete posti[k]; svuota(k); uscito = k; } if (!posti.a && !posti.b) { sup = fine = null; cus = []; } avvisa(); json(res, 200, { ok: true }); }
 function diretta(b, req, res) {
   const d = { dev: testo(b.dev, 60), res }; if (dirette.size > 20) return json(res, 429, { errore: 'troppe' });
   res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', 'x-accel-buffering': 'no' });

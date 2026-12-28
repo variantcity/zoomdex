@@ -3,8 +3,8 @@
 <title>ZoomDex</title>
 <meta name="claude:search" content="ZoomDex, a two-player photo safari game for the ZOOM Torino wildlife park, in Italian. You shoot an animal, a judge recognises the species and scores pose, size and framing. Styled as a yellow handheld field device with inset screens: a horned ox scoreboard in red and blue, a numbered animal list with a viewer, named individuals and a park map. Also: animal dex, photo contest.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600;800&display=swap">
 <style>
+@font-face{font-family:"Sofia Sans";font-weight:400;font-display:swap;src:url(vendor/sofia-sans-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Sofia Sans";font-weight:600;font-display:swap;src:url(vendor/sofia-sans-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Sofia Sans";font-weight:800;font-display:swap;src:url(vendor/sofia-sans-latin-800-normal.woff2) format("woff2")}@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:800;font-display:swap;src:url(vendor/sofia-sans-extra-condensed-latin-800-normal.woff2) format("woff2")}
 :root{color-scheme:light dark;--case:light-dark(#ffcc18,#eab308);--edge:light-dark(#d9a300,#b88700);--k:#23241f;--scr:light-dark(#f6f8f1,#20231d);--ink:light-dark(#23241f,#f0f3e8);--soft:light-dark(#575a4e,#b9bdae);--line:light-dark(#d5d9c9,#43473c);--a:light-dark(#cf2f22,#ff8a7d);--b:light-dark(#1d62c4,#8fbcff);--ma:#cf2f22;--mb:#1d62c4;--fa:#ff9d92;--fb:#9cc3f5;--h:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -23,6 +23,7 @@ main,.in{max-width:1080px;margin:auto;padding-inline:14px}p{margin:.5em 0}.soft{
 .scr{background:var(--scr);color:var(--ink);border:4px solid var(--k);border-radius:12px 12px 12px 34px;box-shadow:0 3px 0 #fff6;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .av{flex:none;width:34px;height:34px;display:block}
+@supports not (color:light-dark(#000,#fff)){:root{color-scheme:light;--case:#ffcc18;--edge:#d9a300;--scr:#f6f8f1;--ink:#23241f;--soft:#575a4e;--line:#d5d9c9;--a:#cf2f22;--b:#1d62c4}}
 </style></head><body>
 <style>
 header{padding:12px 0 10px}header .in{display:flex;justify-content:space-between;align-items:center;gap:12px}header h1{font-size:40px}
@@ -41,7 +42,7 @@ header{padding:12px 0 10px}header .in{display:flex;justify-content:space-between
 .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;margin:16px 0 20px}.row>*{padding-inline:8px}
 .body{padding:16px}.body h2+*{margin-top:8px}#wait:not(:empty){margin-bottom:20px}
 .rules{display:grid;gap:8px}.rules div{display:grid;grid-template-columns:6.4em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:600}.bar{height:12px;background:var(--line)}.bar i{display:block;height:100%;background:var(--ink)}.rules span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-#comp{margin-top:16px}.park{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-bottom:14px}.park>b{font:800 64px/.9 var(--h)}.park .bar{display:block;margin-top:8px}
+#comp,#gran{margin-top:16px}.park{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-bottom:14px}.park>b{font:800 64px/.9 var(--h)}.park .bar{display:block;margin-top:8px}
 .hab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 3em;gap:12px;align-items:center;width:100%;text-align:left;font-weight:400;background:none;box-shadow:none!important;transform:none!important;color:inherit;padding:4px 0;border-radius:0;border-top:1px solid var(--line)}.hab .bar i{background:var(--z)}.hab b{text-align:right;font-variant-numeric:tabular-nums}
 .duel{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:12px;align-items:center;width:100%;padding:8px 0;border-radius:0;background:none;box-shadow:none!important;transform:none!important;color:inherit;font-weight:400;border-bottom:2px solid var(--line)}.duel:last-child{border:0}.duel img,.duel .no{width:56px;height:56px;object-fit:cover;background:var(--line);display:block}.duel .m b{font:800 22px/1 var(--h);display:block}.duel .m>span{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}.duel .w{font-weight:800}.duel .w:first-child{color:var(--a)}.duel .w:last-child{color:var(--b)}
 </style>
@@ -55,7 +56,7 @@ header{padding:12px 0 10px}header .in{display:flex;justify-content:space-between
 <path d="M180 118c26 0 46 6 54 16 8 30-4 62-10 116h-44z" fill="#8a3522"/>
 <path d="M150 122c12-14 48-14 60 0-6 22-18 32-30 38-12-6-24-16-30-38z" fill="#5a1f17"/>
 <path d="M138 206c10-14 74-14 84 0l2 24h-88z" fill="#f2c3ad"/><ellipse cx="162" cy="214" rx="6" ry="4" fill="#5a1f17"/><ellipse cx="198" cy="214" rx="6" ry="4" fill="#5a1f17"/>
-<circle cx="146" cy="178" r="9" fill="#2b1024"/><circle cx="214" cy="178" r="9" fill="#2b1024"/><circle cx="149" cy="175" r="3" fill="#fff"/><circle cx="217" cy="175" r="3" fill="#fff"/></svg></div><div class="turn" id="turn"></div><div class="row" id="acts"></div><div id="wait"></div><div class="scr body" id="duels"></div><div class="scr body" id="comp"></div></section>
+<circle cx="146" cy="178" r="9" fill="#2b1024"/><circle cx="214" cy="178" r="9" fill="#2b1024"/><circle cx="149" cy="175" r="3" fill="#fff"/><circle cx="217" cy="175" r="3" fill="#fff"/></svg></div><div class="turn" id="turn"></div><div class="row" id="acts"></div><div id="wait"></div><div class="scr body" id="duels"></div><div class="scr body" id="comp"></div><div class="scr body" id="gran" hidden></div></section>
 <style>
 .dexg{display:grid;gap:14px}@media(min-width:760px){.dexg{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
 .vis{position:sticky;top:0;z-index:3;background:var(--case);padding-block:2px 12px}
@@ -93,8 +94,10 @@ header{padding:12px 0 10px}header .in{display:flex;justify-content:space-between
 <section id="v-diario" hidden><div class="scr">
 <div class="panel"><h2>Giocatori</h2><div id="gio"></div></div>
 <div class="panel"><h2>Sorpresa finale</h2><div id="supshow"></div>
-<details id="supset"><summary class="soft">Prepara la sorpresa</summary><label for="suptxt">Messaggio segreto</label><textarea id="suptxt" rows="4" placeholder="Si apre solo al traguardo"></textarea><label for="supgoal">Animali da trovare per aprirlo</label><input id="supgoal" type="number" inputmode="numeric" min="1" max="78" value="20"><p><button class="go" id="supok">Sigilla il messaggio</button></p></details></div>
-<div class="panel"><h2>Poster e statistiche</h2><p>Un PDF di 4 pagine da stampare a fine giro: poster con le foto migliori, numeri della sfida, mappa e classifica specie per specie.</p><button class="go" id="mk">Crea il PDF</button><div id="pfin" hidden><img id="pimg" alt="Anteprima del poster"><button id="dl">Scarica il PDF</button></div></div>
+<details id="supset"><summary class="soft">Prepara la sorpresa</summary><label for="suptxt">Messaggio segreto</label><textarea id="suptxt" rows="4" placeholder="Si apre al traguardo, o alla premiazione"></textarea><label for="supgoal">Animali da trovare per aprirlo</label><input id="supgoal" type="number" inputmode="numeric" min="1" max="81" value="20"><p><button class="go" id="supok">Sigilla il messaggio</button></p></details></div>
+<div class="panel" id="casa"><h2>Da portare a casa</h2><h3>Storia per Instagram</h3><p>Un'immagine verticale con le foto migliori, i nomi e il risultato.</p><button class="go" id="ms">Crea la storia</button><div id="sfin" hidden><img id="simg" alt="Anteprima della storia"><div class="due"><button class="go" id="scond">Condividi</button><button id="ssal">Salva l'immagine</button></div></div>
+<h3>Poster in PDF</h3><p>Quattro pagine da stampare: poster, numeri della sfida, mappa e classifica specie per specie.</p><button class="go" id="mk">Crea il PDF</button><div id="pfin" hidden><img id="pimg" alt="Anteprima del poster"><button id="dl">Scarica il PDF</button></div>
+<h3>Tutte le foto</h3><p>Un file .zip con le foto divise per giocatore e un elenco con punti e orari. Le foto dell'altro telefono sono in formato ridotto: per averle tutte in grande, fatelo tutti e due.</p><button class="go" id="zip">Scarica tutte le foto</button></div>
 <div class="panel"><h2>Manca un animale?</h2><label for="cn">Nome</label><input id="cn" maxlength="40"><label for="cz">Zona</label><select id="cz"></select><p><button class="go" id="cadd">Aggiungi al ZoomDex</button></p></div>
 <div class="panel"><h2>Impostazioni</h2><label class="chk"><input type="checkbox" id="oasi"> Abbiamo il biglietto per l'Oasi delle Farfalle</label><p class="soft">Si paga a parte. Se non lo avete, togli la spunta e i suoi animali non contano.</p><p id="stat" class="soft" role="status"></p><button id="zero">Ricomincia da zero</button><p class="soft">Elimina le foto scattate con questo telefono. Utile dopo le prove, prima della gita.</p></div>
 </div></section>
@@ -129,14 +132,21 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:800;padding:0;mar
 .via .bar i{animation:cresce .6s ease-out both}.via .rules div:nth-child(2) i{animation-delay:.15s}.via .rules div:nth-child(3) i{animation-delay:.3s}.via .rules div:nth-child(4) i{animation-delay:.45s}@keyframes cresce{from{width:0}}
 .via .cur.apre{animation:apre .5s .9s both}@keyframes apre{from{transform:scaleY(.2);transform-origin:top;opacity:0}to{transform-origin:top}}
 .cor{position:absolute;bottom:20%;width:10px;height:16px;animation:cor 1.4s cubic-bezier(.2,.7,.4,1) both}@keyframes cor{to{transform:translate(var(--x),var(--y)) rotate(var(--g));opacity:0}}.shot{overflow:hidden}
-#pimg{display:block;width:100%;max-width:340px;margin:16px 0;border:4px solid var(--k)}
+#pimg,#simg{display:block;width:100%;max-width:340px;margin:16px 0;border:4px solid var(--k)}#simg{max-width:260px}#casa h3{margin-top:22px}.due{display:flex;gap:10px;flex-wrap:wrap}
+#qr svg{display:block;width:min(100%,340px);margin:8px auto}
+#gala{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:var(--case);color:var(--k);overflow:hidden auto}#gala[open]{display:flex;flex-direction:column;align-items:center;padding:28px 18px calc(22px + env(safe-area-inset-bottom));gap:18px}
+.gq{flex:1;width:100%;max-width:520px;display:flex;flex-direction:column;justify-content:center;gap:16px}.gq h2{font-size:clamp(46px,14vw,76px);line-height:.92;overflow-wrap:anywhere}.gq p{margin:0;font-size:20px;font-weight:600}#gala [data-av]{width:100%;max-width:520px;min-height:60px;font-size:20px;background:var(--k);color:#fff;--sh:#000}
+.gq figure{margin:0;border:5px solid var(--k);background:var(--ma);color:#fff}.gq figure.b{background:var(--mb)}.gq img{display:block;width:100%;max-height:46dvh;aspect-ratio:4/3;object-fit:cover}.gq figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:10px 12px;font-size:18px}.gq figcaption b{font:800 28px/1 var(--h)}.fd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.fd img{aspect-ratio:3/4}
+.fc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.fc div{display:flex;align-items:center;gap:10px}.fc div:last-child{flex-direction:row-reverse;text-align:right}.fc .av{width:72px;height:72px}.fc b{font:800 32px/1 var(--h);overflow-wrap:anywhere}.gs{display:flex;justify-content:space-between;font:800 clamp(44px,13vw,64px)/1 var(--h);font-variant-numeric:tabular-nums}#ga{color:var(--ma)}#gb{color:var(--mb)}#gox svg{display:block;width:100%;max-width:420px;margin:auto}
+.gq #letter{margin:0;background:#fffbe9;border:5px solid var(--k);font-size:22px}.bu{width:min(70%,260px)}.gb{display:grid;gap:12px}.gb button{min-height:60px;font-size:19px}
+.pio{position:fixed;top:-20px;width:11px;height:18px;pointer-events:none;animation:pio 3s linear both}@keyframes pio{to{transform:translate(var(--x),108dvh) rotate(var(--g))}}
 .new{animation:pop .5s}@keyframes pop{0%{background:var(--case)}}
 </style>
 <nav><a href="#sfida">Sfida</a><a href="#dex">Dex</a><span id="shut"></span><a href="#mappa">Mappa</a><a href="#diario">Diario</a></nav>
 <dialog id="cam" aria-label="Fotocamera"><video id="vid" playsinline muted autoplay></video><div class="ret" aria-hidden="true"></div>
 <div class="ctop"><button id="cwho"></button><button id="cx">Chiudi</button></div><div class="cbot"><label id="czm" hidden>Zoom <input id="zm" type="range"></label><div><label class="btn" id="cgal">Galleria<input class="vh" type="file" accept="image/*" data-shoot=""></label><button id="snap" aria-label="Scatta"></button><button id="cflip">Gira</button></div></div></dialog>
 <dialog id="res" aria-label="Giudizio"></dialog><dialog id="join" aria-label="Profilo del giocatore"></dialog>
-<dialog id="sheet" aria-labelledby="sn"></dialog><dialog id="view" aria-label="Foto"></dialog><div id="toast" role="status" popover="manual"></div>
+<dialog id="qr" aria-label="Invito con codice QR"></dialog><dialog id="gala" aria-label="Premiazione"></dialog><dialog id="sheet" aria-labelledby="sn"></dialog><dialog id="view" aria-label="Foto"></dialog><div id="toast" role="status" popover="manual"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="t-cloven" viewBox="0 0 40 40"><path d="M18 4C8 8 6 22 10 35c5 2 8 0 8-4zM22 4c10 4 12 18 8 31-5 2-8 0-8-4z"/></symbol>
@@ -151,4 +161,4 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:800;padding:0;mar
 <symbol id="t-leaf" viewBox="0 0 40 40"><path d="M34 5C12 5 4 16 9 29l-5 7 3 1 5-6C27 34 34 24 34 5z"/></symbol>
 <symbol id="t-roo" viewBox="0 0 40 40"><path d="M20 3c5 6 5 20 3 34h-6C15 23 15 9 20 3zM10 14c3 3 4 8 3 13-4-2-6-8-3-13zM30 14c3 5 1 11-3 13-1-5 0-10 3-13z"/></symbol>
 </defs></svg>
-<script src="avatar.js"></script><script src="curiosita.js"></script><script src="poster.js"></script><script src="app.js"></script></body></html>
+<script src="avatar.js"></script><script src="curiosita.js"></script><script src="poster.js"></script><script src="storia.js"></script><script src="backup.js"></script><script src="app.js"></script></body></html>

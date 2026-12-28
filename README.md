@@ -12,7 +12,7 @@ Sfida fotografica per due al bioparco ZOOM Torino. Si inquadra, si scatta, l'app
 
 ## Sfida in diretta
 
-Ognuno apre l'app sul proprio telefono, scrive il codice della partita e sceglie nome, colore e animale preferito (78 ritratti). I punteggi si aggiornano sull'altro telefono appena una foto viene giudicata. Senza rete si continua a giocare e i punti arrivano quando torna.
+Ognuno apre l'app sul proprio telefono, scrive il codice della partita e sceglie nome, colore e animale preferito (81 ritratti). I punteggi si aggiornano sull'altro telefono appena una foto viene giudicata. Senza rete si continua a giocare e i punti arrivano quando torna.
 
 ## Metterlo online
 
@@ -43,14 +43,15 @@ Foto intere e giudizio restano sul telefono. Una miniatura passa dal server, che
 - `server.js`: pagina e sincronizzazione fra i telefoni.
 - `public/app.js`: gioco, elenco animali, mappa.
 - `public/avatar.js`: ritratti degli animali.
+- `public/storia.js`, `public/poster.js`, `public/backup.js`: storia per Instagram, PDF e copia delle foto, tutto creato sul telefono.
 - `public/curiosita.js`: longevità, peso e curiosità, verificate su Wikipedia.
-- `public/poster.js`: poster e statistiche in PDF.
 - `public/occhio.js`: riconoscimento e punteggi.
 - `public/modello/`: modello visivo in tre parti e vettori delle specie.
 - `addestramento/`: script di addestramento.
 
 ## Crediti
 
+- Caratteri [Sofia Sans](https://github.com/lettersoup/Sofia-Sans) (OFL) e [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT).
 - Modello [TinyCLIP](https://github.com/wkcn/TinyCLIP) ViT-40M/32 (MIT), convertito in ONNX a 8 bit.
 - [onnxruntime-web](https://github.com/microsoft/onnxruntime) (MIT).
 - Curiosità riscritte a partire dalle voci di Wikipedia in inglese, con link in ogni scheda.

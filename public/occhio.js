@@ -8,7 +8,7 @@ const vet = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i =
 const dot = (a, i, b, j) => { let s = 0; for (let k = 0; k < D; k++) s += a[i * D + k] * b[j * D + k]; return s; };
 const soft = (v, t = 100) => { const m = Math.max(...v), e = v.map(x => Math.exp((x - m) * t)), s = e.reduce((a, b) => a + b); return e.map(x => x / s); };
 async function carica() {
-  const t = await (await fetch('modello/testa.json')).json(); H = { ...t }; for (const k of 'WNPCV') H[k] = vet(t[k]);
+  const t = await (await fetch('modello/testa.json')).json(); H = { ...t }; for (const k of 'WNPCVB') H[k] = vet(t[k]);
   const nome = t.file || 'occhio.bin', quante = t.parti || 3, tot = t.byte || 45329703, parti = []; let n = 0, ultimo = 0;
   const scorta = self.caches && await caches.open('zoomdex-modello-1').catch(() => null);
   for (let i = 0; i < quante; i++) {
@@ -54,6 +54,8 @@ async function guarda({ im, ricordi, scelta, vicino = {} }) {
     const pc = .4 * voto * (1 - Math.max(...m)), sicuro = Math.max(...m); let A = animale(fin); const N = 1 - A; if (sicuro > .9 && A > .25) A = Math.max(A, .6);
     fin = m.map((x, j) => A * (x * (1 - pc) + (c ? c[j] : x) * pc)).concat(fin.slice(K).map(x => x * (1 - A) / Math.max(1e-6, N)));
   }
+  // Coppie che la testa non distingue: si guardano da vicino. B = 3 wallaby bianchi, 3 bruni, 2 con le corna, 2 senza
+  const b = [...Array(10).keys()].map(j => dot(e, 0, H.B, j)), mx = (i, j) => Math.max(...b.slice(i, j)), bianco = mx(0, 3) > .305 && mx(0, 3) - mx(3, 6) > .065, corna = mx(6, 8) - mx(8, 10) > .03;
   const ord = [...fin.keys()].sort((a, b) => fin[b] - fin[a]), spec = ord.filter(i => i < K), nessuno = ord[0] >= K && animale(fin) < .5 || fin[spec[0]] < .12;
   const s = scelta ? H.specie.indexOf(scelta) : -1, i = s >= 0 ? s : spec[0];
   // Dove sta l'animale: quanto ogni ritaglio somiglia alla specie rispetto allo sfondo
@@ -62,6 +64,8 @@ async function guarda({ im, ricordi, scelta, vicino = {} }) {
   const pieno = tot / 9, grand = Math.round(100 * Math.min(1, .08 + .92 * pieno ** 1.2)), inq = Math.round(100 * Math.max(.1, 1 - .75 * Math.hypot(cx, cy)) * (.55 + .45 * Math.min(1, tot / 3)));
   const pp = soft(H.pose.map((_, j) => dot(e, 0, H.P, j)), 90), posa = Math.round(pp.reduce((a, v, j) => a + v * H.pose[j][0], 0)), jp = pp.indexOf(Math.max(...pp));
   const pv = soft(H.vera.map((_, j) => dot(e, 0, H.V, j))), finto = pv.reduce((a, v, j) => a + (H.vera[j] ? 0 : v), 0), pn = soft(H.num.map((_, j) => dot(e, 0, H.C, j)));
-  return { sp: nessuno ? '' : H.specie[spec[0]], alt: spec.slice(nessuno ? 0 : 1, 3).map(k => H.specie[k]), altro: nessuno && ord[0] >= K ? H.neg[ord[0] - K] : '', certo: +fin[spec[0]].toFixed(3), n: H.num[pn.indexOf(Math.max(...pn))], vera: finto < .85, posa, grand, inq, luce: luce(g), gesto: H.pose[jp][1], e: Array.from(e, v => +v.toFixed(4)), testa: H.versione };
+  let chi = nessuno ? '' : H.specie[spec[0]], alt = spec.slice(nessuno ? 0 : 1, 3).map(k => H.specie[k]);
+  if (bianco) { alt = [chi || 'wallaby', 'wallaby'].filter((v, i, a) => a.indexOf(v) === i); chi = 'albino'; } else if (chi === 'pecora') { chi = corna ? 'ariete' : 'pecora'; alt = [corna ? 'pecora' : 'ariete', alt[0]]; } else if (chi === 'capra') alt = [corna ? 'ariete' : 'pecora', alt[0]]; else if (chi === 'wallaby' || chi === 'canguro') alt = [alt[0], 'albino'];
+  return { sp: chi, alt, cx: +cx.toFixed(2), cy: +cy.toFixed(2), altro: !chi && ord[0] >= K ? H.neg[ord[0] - K] : '', certo: +fin[spec[0]].toFixed(3), n: H.num[pn.indexOf(Math.max(...pn))], vera: finto < .85, posa, grand, inq, luce: luce(g), gesto: H.pose[jp][1], e: Array.from(e, v => +v.toFixed(4)), testa: H.versione };
 }
 onmessage = async ({ data }) => { try { pronto ||= carica().catch(x => { pronto = null; throw x; }); await pronto; if (!data.im) return postMessage({ id: data.id, pronto: true }); postMessage({ id: data.id, r: await guarda(data) }); } catch (x) { postMessage({ id: data.id, errore: String(x.message || x) }); } };
