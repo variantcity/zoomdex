@@ -22,7 +22,7 @@ Su un server Linux con Tailscale collegato:
 curl -fsSLO https://raw.githubusercontent.com/variantcity/zoomdex/main/installa.sh && sudo bash installa.sh
 ```
 
-Lo script crea un servizio isolato e un indirizzo https pubblico con Tailscale Funnel, protetto dal codice della partita. Rilanciarlo aggiorna l'app; `sudo bash installa.sh rimuovi` toglie tutto. La prima apertura scarica il modello (50-70 MB): meglio sotto Wi-Fi.
+Lo script crea un servizio isolato e un indirizzo https pubblico con Tailscale Funnel, protetto dal codice della partita. Se si accetta l'aggiornamento automatico, le modifiche su GitHub arrivano sul sito entro circa 5 minuti; altrimenti basta rilanciarlo; `sudo bash installa.sh rimuovi` toglie tutto. La prima apertura scarica il modello (50-70 MB): meglio sotto Wi-Fi.
 
 ## Addestrare il riconoscimento
 

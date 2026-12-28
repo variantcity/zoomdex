@@ -13,7 +13,7 @@ if [ -f "$ENV" ]; then . "$ENV"; fi
 
 if [ "${1:-}" = rimuovi ]; then
   [ -n "${PORTA_WEB:-}" ] && tailscale funnel --https="$PORTA_WEB" off 2>/dev/null || true
-  systemctl disable --now zoomdex 2>/dev/null || true; rm -rf "$B" "$ENV" "$UNIT"; systemctl daemon-reload; id zoomdex >/dev/null 2>&1 && userdel zoomdex || true
+  systemctl disable --now zoomdex-aggiorna.timer zoomdex 2>/dev/null || true; rm -rf "$B" "$ENV" "$UNIT" /etc/systemd/system/zoomdex-aggiorna.{service,timer}; systemctl daemon-reload; id zoomdex >/dev/null 2>&1 && userdel zoomdex || true
   dico "ZoomDex rimosso."; exit 0
 fi
 
@@ -25,6 +25,9 @@ echo "Tailscale collegato."
 dico "2. Codice della partita"
 if [ -z "${CODICE:-}" ]; then read -rp "Scegli una parola segreta (lettere e numeri): " CODICE </dev/tty; fi
 [[ "$CODICE" =~ ^[A-Za-z0-9-]{4,40}$ ]] || muori "usa da 4 a 40 lettere, numeri o trattini"
+
+if [ -z "${AUTO:-}" ]; then read -rp "Aggiornare il sito da solo quando cambia il codice su GitHub? [s/n] " AUTO </dev/tty; fi
+case "$AUTO" in [sSyY]*) AUTO=si;; *) AUTO=no;; esac
 
 dico "3. File"
 id zoomdex >/dev/null 2>&1 || useradd --system --home-dir "$B" --shell /usr/sbin/nologin zoomdex
@@ -45,7 +48,7 @@ echo "Node $("$NODE" -v)"; chmod -R a+rX "$B"
 dico "4. Servizio"
 libera() { [ -z "$(ss -Hltn "sport = :$1")" ]; }
 if [ -z "${PORT:-}" ]; then for PORT in $(seq 3010 3050); do libera "$PORT" && break; done; fi
-umask 077; printf 'CODICE=%s\nPORT=%s\nHOST=127.0.0.1\nPORTA_WEB=%s\n' "$CODICE" "$PORT" "${PORTA_WEB:-}" > "$ENV"; umask 022
+umask 077; printf 'CODICE=%s\nPORT=%s\nHOST=127.0.0.1\nPORTA_WEB=%s\nAUTO=%s\n' "$CODICE" "$PORT" "${PORTA_WEB:-}" "$AUTO" > "$ENV"; umask 022
 cat > "$UNIT" <<U
 [Unit]
 Description=ZoomDex
@@ -70,6 +73,23 @@ systemctl daemon-reload; systemctl enable -q zoomdex; systemctl restart zoomdex
 for _ in $(seq 1 20); do curl -fs "http://127.0.0.1:$PORT/api/stato" >/dev/null && break; sleep .5; done
 curl -fs "http://127.0.0.1:$PORT/api/stato" >/dev/null || { journalctl -u zoomdex -n 15 --no-pager; muori "il servizio non risponde"; }
 echo "In funzione sulla porta locale $PORT."
+
+# Aggiornamento automatico: ogni 5 minuti scarica i file nuovi e riavvia solo se qualcosa è cambiato.
+# Aggiorna solo l'app, che gira senza privilegi: questo script non viene mai rilanciato da solo.
+if [ "$AUTO" = si ]; then
+  cat > "$B/aggiorna.sh" <<U
+#!/usr/bin/env bash
+set -euo pipefail
+cd $B/app; prima=\$(git rev-parse HEAD); git fetch -q --depth 1 origin main
+[ "\$prima" = "\$(git rev-parse origin/main)" ] && exit 0
+git reset -q --hard origin/main; chmod -R a+rX $B/app
+if $NODE --check server.js; then systemctl restart zoomdex; else git reset -q --hard "\$prima"; fi
+U
+  chmod 700 "$B/aggiorna.sh"
+  printf '[Unit]\nDescription=Aggiorna ZoomDex da GitHub\n[Service]\nType=oneshot\nExecStart=%s/aggiorna.sh\n' "$B" > /etc/systemd/system/zoomdex-aggiorna.service
+  printf '[Unit]\nDescription=Aggiorna ZoomDex da GitHub\n[Timer]\nOnBootSec=2min\nOnUnitActiveSec=5min\n[Install]\nWantedBy=timers.target\n' > /etc/systemd/system/zoomdex-aggiorna.timer
+  systemctl daemon-reload; systemctl enable -q --now zoomdex-aggiorna.timer; echo "Aggiornamento automatico attivo."
+else systemctl disable -q --now zoomdex-aggiorna.timer 2>/dev/null || true; fi
 
 dico "5. Indirizzo https con Tailscale Funnel"
 if [ -z "${PORTA_WEB:-}" ]; then

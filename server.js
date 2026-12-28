@@ -21,7 +21,9 @@ const testo = (s, n) => String(s ?? '').slice(0, n);
 
 // Due posti, a e b. Chi entra riceve il primo libero; un posto si può riprendere solo se il suo telefono non è collegato.
 const codiceOk = (s, d) => /^[a-z]{2,14}$/.test(s) ? s : d, altro = k => k === 'a' ? 'b' : 'a', dirette = new Set();
-const giocatori = () => Object.fromEntries(['a', 'b'].map(k => [k, posti[k] ? { n: posti[k].n, c: posti[k].c, v: posti[k].v, inlinea: [...dirette].some(d => d.dev === posti[k].dev) } : null]));
+let uscito = '';
+const giocatori = () => Object.fromEntries([['uscito', uscito], ...['a', 'b'].map(k => [k, posti[k] ? { id: crypto.createHash('sha256').update('posto' + posti[k].dev).digest('hex').slice(0, 12), n: posti[k].n, c: posti[k].c, v: posti[k].v, inlinea: [...dirette].some(d => d.dev === posti[k].dev) } : null])]);
+const svuota = k => { for (const [i, f] of foto) if (f.by === k) foto.delete(i); };  // le foto di chi lascia il posto non passano a chi arriva
 const avvisa = () => { const m = `data: ${JSON.stringify({ seq, giocatori: giocatori() })}\n\n`; for (const d of dirette) d.res.write(m); };
 setInterval(() => { for (const d of dirette) d.res.write(': ok\n\n'); }, 20000).unref();
 
@@ -32,10 +34,12 @@ function entra(b, res) {
   k ||= ['a', 'b'].find(k => !posti[k]);
   if (!k) return json(res, 409, { errore: 'piena', giocatori: g });
   const c = codiceOk(b.colore, 'rosso'); if (posti[altro(k)]?.c === c) return json(res, 409, { errore: 'colore', giocatori: g });
+  if (posti[k] && posti[k].dev !== dev) svuota(k);
+  if (uscito === k) uscito = '';
   posti[k] = { dev, n: testo(b.nome, 24).trim() || 'Giocatore', c, v: codiceOk(b.animale, 'watussi') }; avvisa();
   json(res, 200, { posto: k, giocatori: giocatori() });
 }
-function esci(b, res) { for (const k of ['a', 'b']) if (posti[k]?.dev === b.dev) { delete posti[k]; for (const [i, f] of foto) if (f.by === k) foto.delete(i); } avvisa(); json(res, 200, { ok: true }); }
+function esci(b, res) { for (const k of ['a', 'b']) if (posti[k]?.dev === b.dev) { delete posti[k]; svuota(k); uscito = k; } avvisa(); json(res, 200, { ok: true }); }
 function diretta(b, req, res) {
   const d = { dev: testo(b.dev, 60), res }; if (dirette.size > 20) return json(res, 429, { errore: 'troppe' });
   res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', 'x-accel-buffering': 'no' });
