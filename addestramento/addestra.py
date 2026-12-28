@@ -28,7 +28,7 @@ TAXA = dict(catta="Lemur catta", macaco="Eulemur macaco", vari="Varecia variegat
     lappone="Strix nebulosa", barba="Tyto alba", ruppell="Gyps rueppelli", cappuccino="Necrosyrtes monachus", testabianca="Trigonoceps occipitalis",
     seriema="Cariama cristata", cicogna="Ciconia ciconia", farfalla="Papilionoidea", bradipo="Choloepus didactylus", camale="Furcifer pardalis",
     stecco="Phasmida", foglia="Phylliidae",
-    iguana="Iguana iguana", varano="Varanus", tegu="Salvator", pitone="Pythonidae", boa="Boidae", sulcata="Centrochelys sulcata")
+    pecora="Ovis aries", iguana="Iguana iguana", varano="Varanus", tegu="Salvator", pitone="Pythonidae", boa="Boidae", sulcata="Centrochelys sulcata")
 S = requests.Session(); S.headers["User-Agent"] = "zoomdex-addestramento (progetto personale)"
 
 def elenco(nome):

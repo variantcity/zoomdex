@@ -8,17 +8,10 @@ permissions:
 jobs:
   confronta:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - uses: actions/cache/restore@v4
-        with: { path: addestramento/dati, key: "foto-${{ inputs.foto }}-x", restore-keys: "foto-${{ inputs.foto }}-" }
-      - run: pip install -r addestramento/requirements.txt && pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install open_clip_torch timm
-      - run: cd addestramento && python raccogli.py "$FOTO"
-        env: { FOTO: "${{ inputs.foto }}" }
-      - uses: actions/cache/save@v4
-        if: always()
-        with: { path: addestramento/dati, key: "foto-${{ inputs.foto }}-${{ github.run_id }}" }
-      - run: cd addestramento && python confronta.py
+      - run: pip install -r addestramento/requirements.txt
+      - run: cd addestramento && python prova_coppie.py
